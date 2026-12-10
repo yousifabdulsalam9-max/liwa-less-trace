@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أثر أقل | ليوا</title>
+<style>
+:root{color-scheme:light;--sand:#f5f0e7;--paper:#fffdf9;--ink:#1e322a;--green:#205646;--pale:#e8f0e8;--line:#ccd5cb;--muted:#4c6258;--accent:#945023}
+*{box-sizing:border-box}body{margin:0;background:var(--sand);font:16px/1.65 system-ui,sans-serif;color:var(--ink)}
+header{background:#193e34;color:#fff;padding:clamp(25px,7vw,58px) max(5vw,calc((100% - 984px)/2));border-bottom:5px solid #bdaf80}
+.header-tools{display:flex;justify-content:flex-end}h1{font-size:clamp(2rem,6.4vw,3.7rem);line-height:1.25;margin:.15em 0}
+header p{margin:.4em 0;color:#e1eee7}.lang{border-color:#aac7b9;background:transparent;color:#fff;font-size:.9rem}
+main{max-width:1030px;margin:auto;padding:20px}.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+section,details{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:clamp(15px,3vw,23px);min-width:0}
+section h2,details h2{margin:0 0 11px;font-size:1.28rem}.stack{display:grid;gap:12px}.muted,small{color:var(--muted)}
+.notice{margin:0 0 14px;padding:8px 13px;border-inline-start:4px solid #a16b41;background:#f9eedd;border-radius:5px;color:#6b3f24}
+label{display:block;font-weight:700;margin:0 0 5px}select,input,textarea,button,.button{font:inherit;border:1px solid #7f9c8e;border-radius:7px;padding:8px 10px;color:var(--ink);background:white;min-height:42px}
+select,input,textarea{width:100%}textarea{resize:vertical}button,.button{cursor:pointer;display:inline-block;text-decoration:none;font-weight:700}
+button.primary,.button.primary{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #9d4e1b;outline-offset:2px}#result{border-top:4px solid #9ba477}
+.result-label{color:var(--green);font-weight:700;font-size:.87rem;margin:0 0 6px}#result h2{font-size:1.45rem;line-height:1.4}
+#result-steps{padding-inline-start:1.3em}#result-steps li{margin:.35em 0}.actions{display:flex;gap:9px;flex-wrap:wrap}
+details{margin-top:14px}summary{cursor:pointer;font-weight:750}.feedback-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feedback-grid .wide{grid-column:1/-1}.test-cases{margin:.7em 0;padding:10px 15px;background:var(--pale);border-radius:9px}
+.output{margin-top:10px}.status{min-height:1.4em;margin:6px 0;color:var(--green)}
+footer{padding-top:16px;color:var(--muted);font-size:.87rem}a{color:var(--green)}[hidden]{display:none!important}
+@media(max-width:690px){.grid,.feedback-grid{grid-template-columns:1fr}.feedback-grid .wide{grid-column:auto}main{padding:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-tools"><button type="button" class="lang" id="language">English</button></div>
+  <h1 data-text="title">أثر أقل | ليوا</h1>
+  <p data-text="subtitle"></p>
+</header>
+<main>
+  <p class="notice" data-text="notice"></p>
+  <div class="grid">
+    <section aria-labelledby="setup-title" class="stack">
+      <h2 id="setup-title" data-text="setup"></h2>
+      <div><label for="place" data-text="place"></label><select id="place"></select></div>
+      <div><label for="material" data-text="material"></label><select id="material"></select></div>
+      <div id="availability"><label for="condition" data-text="condition"></label><select id="condition"></select></div>
+    </section>
+    <section id="result" aria-labelledby="result-title" aria-live="polite">
+      <p class="result-label" id="result-label"></p>
+      <h2 id="result-title"></h2>
+      <ol id="result-steps"></ol>
+      <div class="actions">
+        <a class="button primary" id="service" target="_blank" rel="noopener noreferrer"></a>
+        <button id="share" type="button" data-text="share"></button>
+      </div>
+      <p id="copy-status" class="status" role="status"></p>
+      <textarea id="share-text" rows="4" readonly hidden aria-label="Shareable handoff"></textarea>
+    </section>
+  </div>
+  <details>
+    <summary data-text="testTitle"></summary>
+    <p data-text="testIntro"></p>
+    <div class="test-cases" id="test-cases"></div>
+    <form id="feedback" class="feedback-grid">
+      <div><label for="tester" data-text="tester"></label><input id="tester" maxlength="60"></div>
+      <div><label for="role" data-text="role"></label><input id="role" maxlength="100" required></div>
+      <div class="wide"><label for="comment" data-text="comment"></label><textarea id="comment" maxlength="800" rows="3" required></textarea></div>
+      <div class="wide"><button class="primary" type="submit" data-text="buildRecord"></button></div>
+    </form>
+    <div id="test-output" class="output" hidden>
+      <label for="record" data-text="record"></label>
+      <textarea id="record" readonly rows="7"></textarea>
+    </div>
+  </details>
+  <footer>
+    <span data-text="sources"></span>
+    <a data-text="tadweer" href="https://www.tadweer.ae/media/al-dhafra-mobilisation-awareness-campaign-tajmeee-waste-collection" target="_blank" rel="noopener noreferrer"></a>
+    · <a data-text="festival" href="https://liwainternationalfestival.ae/en/plan-your-visit" target="_blank" rel="noopener noreferrer"></a>
+  </footer>
+</main>
+<script>
+'use strict';
+const texts = {
+ ar: {
+  title:'أثر أقل | ليوا',subtitle:'اعرف الخطوة المناسبة للمخلّفات قبل أن تغادر مكانك.',setup:'حدّد حالتك',
+  notice:'نموذج للاختبار · اختر حالة افتراضية لنقطة الجمع. الروابط الرسمية حقيقية، وحالة الحاويات في النموذج افتراضية.',
+  place:'أين أنت؟',material:'ماذا تريد أن تتصرّف به؟',condition:'حالة نقطة الجمع في السيناريو',
+  places:{festival:'في مهرجان ليوا',camp:'في مخيّم أو طلعة برّ',home:'في الحي السكني'},
+  materials:{bottles:'عبوات مشروبات فارغة',mixed:'مخلّفات عادية مختلطة',bulky:'أثاث منزلي كبير',garden:'مخلّفات تقليم حديقة منزلية'},
+  conditions:{unknown:'أحتاج التأكّد',available:'حاوية مناسبة ومتاحة في السيناريو',full:'الحاوية المناسبة ممتلئة'},
+  category:'الخطوة التالية',official:'الخدمة الرسمية',share:'انسخ الخطة لمجموعتك',copied:'تم نسخ خطة التصرف.',selectCopy:'انسخ النص الظاهر وأرسله للمجموعة.',
+  testTitle:'جرّبها عن بُعد وسجّل رأيك',testIntro:'نفّذ حالة واحدة على الأقل، ثم اكتب ملاحظتك بنفسك وأرسل بطاقة الاختبار للمشارك في الهاكاثون.',
+  testCases:['زائر عندك عبوات فارغة والحاوية المناسبة ممتلئة. حدّد كيف تتصرف.','مقيم يريد التخلّص من أثاث كبير. حدّد الخدمة التي يبدأ منها.'],
+  tester:'اسم أو رمز المشارك (اختياري)',role:'دورك أو صلتك بالمشكلة',comment:'ما الإجراء الذي وصلت إليه؟ وما الذي كان واضحاً أو صعباً؟',
+  buildRecord:'جهّز بطاقة اختباري',record:'بطاقة الملاحظات للنسخ والإرسال',sources:'المصادر',tadweer:'جمع النفايات في الظفرة',festival:'دليل زيارة مهرجان ليوا',
+  festivalLink:'افتح دليل المهرجان الرسمي',tammLink:'افتح منصة تم',contactLink:'افتح دليل خدمات تدوير',
+  availableTitle:'استخدم الحاوية المخصّصة',availableOne:'تأكّد من أن ملصق الحاوية يطابق النوع الذي اخترته.',availableTwo:'ضع المخلّفات داخل الحاوية المخصّصة لهذا النوع.',
+  fullTitle:'احتفظ بالمخلّفات حتى تجد نقطة متاحة',fullOne:'خذ المخلّفات معك في كيس مغلق، واترك محيط الحاوية خالياً.',fullTwo:'اسأل المشرف عن حاوية أخرى تقبل النوع نفسه أو احتفظ بالكيس حتى تصل إلى نقطة مناسبة.',
+  unknownTitle:'تحقّق من الحاوية قبل استخدامها',unknownOne:'اسأل مشرف الموقع أو راجع الملصق لتتأكد من نوع المخلّفات المقبول.',unknownTwo:'إذا تعذّر عليك التأكد أو كانت الحاوية ممتلئة، احتفظ بالكيس حتى تصل إلى نقطة مناسبة.',
+  bulkyTitle:'اطلب جمع المخلّفات المنزلية كبيرة الحجم',gardenTitle:'اطلب جمع مخلّفات الحديقة المنزلية',
+  homeOne:'في منصة تم، ابحث عن خدمة جمع النفايات كبيرة الحجم والخضراء من المناطق السكنية.',homeTwo:'اتّبع تعليمات الخدمة الرسمية لترتيب الجمع وتسليم المخلّفات.',
+  testRecord:'بطاقة اختبار عن بُعد',observed:'النتيجة التي عرضها النموذج',time:'مدة الجلسة بالثواني حتى كتابة الرد'
+ },
+ en: {
+  title:'Less Trace | Liwa',subtitle:'Find the next step for your waste before leaving.',setup:'Tell us your situation',
+  notice:'Test prototype · Select a simulated collection-point status. The official links are real and the bin status is simulated.',
+  place:'Where are you?',material:'What do you need to dispose of?',condition:'Collection-point status in the scenario',
+  places:{festival:'Liwa International Festival',camp:'Campsite or desert outing',home:'Residential neighbourhood'},
+  materials:{bottles:'Empty drink bottles',mixed:'Mixed everyday waste',bulky:'Bulky household furniture',garden:'Home garden trimmings'},
+  conditions:{unknown:'Needs checking',available:'Suitable container available in this scenario',full:'The suitable container is full'},
+  category:'Next action',official:'Official service',share:'Copy plan for your group',copied:'The handoff plan was copied.',selectCopy:'Copy the plan below and send it to your group.',
+  testTitle:'Try it remotely and give feedback',testIntro:'Complete at least one scenario. Write what happened and share your feedback card with the hackathon participant.',
+  testCases:['You are a visitor with empty bottles and the designated container is full. Find the next action.','You are a resident with bulky furniture to dispose of. Find the official service.'],
+  tester:'Tester name or identifier (optional)',role:'Your role or link to the problem',comment:'What action did you find? What was easy or unclear?',
+  buildRecord:'Prepare my test record',record:'Feedback card to copy and share',sources:'Sources',tadweer:'Al Dhafra collection services',festival:'Liwa International Festival visitor guide',
+  festivalLink:'Open the official festival guide',tammLink:'Open TAMM',contactLink:'Open Tadweer’s service guide',
+  availableTitle:'Use the designated container',availableOne:'Check that the label allows the type you selected.',availableTwo:'Put the waste in the designated container for that type.',
+  fullTitle:'Carry the waste until an appropriate point is available',fullOne:'Keep it in a closed bag and leave the area beside the full container clear.',fullTwo:'Ask site staff where another container accepts the same type, or take the bag with you until you reach a suitable point.',
+  unknownTitle:'Check the container before using it',unknownOne:'Read the container label or ask site staff which materials are accepted.',unknownTwo:'If the status is uncertain or the container is full, keep the bag until you reach an appropriate point.',
+  bulkyTitle:'Request bulky household waste collection',gardenTitle:'Request home garden waste collection',
+  homeOne:'In TAMM, search for bulky and green waste collection from residential areas.',homeTwo:'Follow the instructions in the official service to arrange collection and hand off the items.',
+  testRecord:'Remote prototype test',observed:'Action shown by the prototype',time:'Seconds from opening the prototype to completing feedback'
+ }
+};
+const links = {
+ festival:'https://liwainternationalfestival.ae/en/plan-your-visit',
+ tamm:'https://www.tamm.abudhabi/',
+ contact:'https://www.tadweer.ae/wp-content/uploads/2025/08/Tadweer-Group-Services-Guide.pdf#page=23'
+};
+let locale = 'ar';
+const startedAt = Date.now();
+const byId = id => document.getElementById(id);
+const selected = () => ({place:byId('place').value,material:byId('material').value,condition:byId('condition').value});
+function renderOptions(id, labels, keys) {
+ const select = byId(id);
+ const previous = select.value;
+ select.replaceChildren(...keys.map(key => new Option(labels[key],key)));
+ if (keys.includes(previous)) select.value = previous;
+}
+function chooseAction(place, material, condition) {
+ if (place === 'home' && ['bulky','garden'].includes(material)) {
+  return {label:'official',title:material === 'bulky' ? 'bulkyTitle' : 'gardenTitle',steps:['homeOne','homeTwo'],link:'tamm',linkLabel:'tammLink'};
+ }
+ const link = place === 'festival' ? 'festival' : 'contact';
+ const result = {
+  available:{title:'availableTitle',steps:['availableOne','availableTwo']},
+  full:{title:'fullTitle',steps:['fullOne','fullTwo']},
+  unknown:{title:'unknownTitle',steps:['unknownOne','unknownTwo']}
+ }[condition];
+ return {label:'category',...result,link,linkLabel:link === 'festival' ? 'festivalLink' : 'contactLink'};
+}
+function refreshMaterials() {
+ const keys = byId('place').value === 'home' ? ['bottles','mixed','bulky','garden'] : ['bottles','mixed'];
+ renderOptions('material',texts[locale].materials,keys);
+}
+function renderResult() {
+ const t = texts[locale];
+ const {place,material,condition} = selected();
+ const action = chooseAction(place,material,condition);
+ byId('availability').hidden = action.link === 'tamm';
+ byId('result-label').textContent = t[action.label];
+ byId('result-title').textContent = t[action.title];
+ byId('result-steps').replaceChildren(...action.steps.map(key => {
+  const item = document.createElement('li');
+  item.textContent = t[key];
+  return item;
+ }));
+ byId('service').href = links[action.link];
+ byId('service').textContent = t[action.linkLabel];
+ byId('copy-status').textContent = '';
+ byId('share-text').hidden = true;
+ byId('test-output').hidden = true;
+}
+function renderLanguage() {
+ const t = texts[locale];
+ document.documentElement.lang = locale;
+ document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
+ document.title = t.title;
+ byId('language').textContent = locale === 'ar' ? 'English' : 'العربية';
+ document.querySelectorAll('[data-text]').forEach(el => {el.textContent = t[el.dataset.text];});
+ renderOptions('place',t.places,Object.keys(t.places));
+ refreshMaterials();
+ renderOptions('condition',t.conditions,Object.keys(t.conditions));
+ byId('test-cases').textContent = t.testCases.join(' ');
+ renderResult();
+}
+async function sharePlan() {
+ const t = texts[locale];
+ const {place,material,condition} = selected();
+ const action = chooseAction(place,material,condition);
+ const plan = [t.title,t.places[place] + ' · ' + t.materials[material],t[action.title],...action.steps.map(key => t[key]),links[action.link]].join('\n');
+ try {
+  await navigator.clipboard.writeText(plan);
+  byId('copy-status').textContent = t.copied;
+ } catch {
+  byId('share-text').value = plan;
+  byId('share-text').hidden = false;
+  byId('share-text').select();
+  byId('copy-status').textContent = t.selectCopy;
+ }
+}
+byId('language').addEventListener('click',() => {locale = locale === 'ar' ? 'en' : 'ar';renderLanguage();});
+byId('place').addEventListener('change',() => {refreshMaterials();renderResult();});
+byId('material').addEventListener('change',renderResult);
+byId('condition').addEventListener('change',renderResult);
+byId('share').addEventListener('click',sharePlan);
+byId('feedback').addEventListener('submit',event => {
+ event.preventDefault();
+ const t = texts[locale];
+ const {place,material,condition} = selected();
+ const action = chooseAction(place,material,condition);
+ const selection = [t.places[place],t.materials[material]];
+ if (action.link !== 'tamm') selection.push(t.conditions[condition]);
+ byId('record').value = [
+  t.testRecord, t.tester + ' — ' + byId('tester').value.trim(), t.role + ' — ' + byId('role').value.trim(),
+  selection.join(' · '), t.observed + ' — ' + t[action.title],
+  t.time + ' — ' + Math.round((Date.now()-startedAt)/1000), byId('comment').value.trim()
+ ].join('\n');
+ byId('test-output').hidden = false;
+ byId('record').focus();
+ byId('record').select();
+});
+renderLanguage();
+</script>
+</body>
+</html>
