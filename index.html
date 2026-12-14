@@ -315,7 +315,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 const root=document.getElementById('field'), $=id=>root.querySelector('#'+id), home=[22.97967,53.78622],key='liwa-field-v3'
 let pos=null,me=null,center=home,z=15,mode=0,records=[],pins=[],photo=null,accuracy='',en=false
 try{records=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
-const L=(a,b)=>en?b:a,types=()=>[L('تراكم نفايات','Litter'),L('حاوية ممتلئة','Overflow'),L('رمي عشوائي','Illegal dumping'),L('مخلّفات بناء','Construction debris'),L('حاوية تالفة','Damaged bin'),L('مخالفة أخرى','Other issue'),L('حاوية رصدتها','Bin I spotted'),L('مخيّمي','My camp')],coords=a=>a.map(x=>x.toFixed(5)).join(', '),url=a=>'https://www.google.com/maps/search/?api=1&query='+a.join(','),esc=a=>String(a).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const L=(a,b)=>en?b:a,types=()=>[L('تراكم نفايات','Litter'),L('حاوية ممتلئة','Overflow'),L('رمي عشوائي','Illegal dumping'),L('مخلّفات بناء','Construction debris'),L('حاوية تالفة','Damaged bin'),L('مخالفة أخرى','Other issue'),L('حاوية رصدتها • شارك رابطها','Bin I spotted • share link'),L('مخيّمي','My camp')],coords=a=>a.map(x=>x.toFixed(5)).join(', '),url=a=>'https://www.google.com/maps/search/?api=1&query='+a.join(','),esc=a=>String(a).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 function render(){
 en=document.documentElement.dir==='ltr'||document.documentElement.lang==='en'
 root.dir=en?'ltr':'rtl'
@@ -366,6 +366,7 @@ if(a!==(pos||center)||!el.isConnected)return
 pins=list.map(r=>({...r,d:distance(a,r.a)})).filter(r=>r.d<=3000).sort((r,s)=>r.d-s.d).slice(0,8)
 el.innerHTML='<small>'+ (failed?L('تعذّر جلب بيانات الشبكة. تظهر نقاطك فقط.','Network unavailable. Personal pins only.'):L('مسافات مستقيمة من النقطة أو مركز الخريطة','Straight-line distances from pin or centre'))+'</small>'+pins.map((r,i)=>'<div class="note">'+(i+1)+' · '+r.t+' · '+r.d+' m <a target="_blank" rel="noopener" href="'+url(r.a)+'">'+L('افتح الاتجاهات','Open map')+' ↗</a></div>').join('')
 if(!pins.length)el.append(L('لا توجد نقاط ظاهرة. اسأل المشرف أو خذ النفايات معك.','No pins shown. Ask staff or pack it out.'))
+let alt=document.createElement('a');alt.href='https://www.google.com/maps/search/'+encodeURIComponent(L('حاويات إعادة تدوير','recycling bins'))+'/@'+a.join(',')+',15z';alt.target='_blank';alt.rel='noopener';alt.className='act';alt.textContent=L('بحث بديل في خرائط Google ↗','Search Google Maps instead ↗');el.append(document.createElement('br'),alt)
 center=a;z=13;draw()}
 function persist(next){try{localStorage.setItem(key,JSON.stringify(next));records=next;return true}catch{alert(L('تعذّر الحفظ على الجهاز','Device storage unavailable'));return false}}
 function journal(){
@@ -373,7 +374,7 @@ let el=$('journal');el.innerHTML='<h2>'+L('على هذا الجهاز فقط','O
 records.forEach((r,i)=>{
 let row=document.createElement('div');row.className='note';row.innerHTML='<b>'+types()[r.k]+'</b> · '+new Date(r.time).toLocaleString()+'<br>'+esc(r.land)+' '+esc(r.desc)+'<br>'+(r.a?'<a href="'+url(r.a)+'" target="_blank" rel="noopener">'+coords(r.a)+(me?' · '+distance(me,r.a)+' m':'')+' ↗</a>':'')
 if(r.k<6){let ref=document.createElement('input');ref.placeholder=L('رقم البلاغ الرسمي إن وجد','Official reference if issued');ref.value=r.ref||'';ref.maxLength=80;ref.onchange=()=>persist(records.map((x,j)=>i===j?{...x,ref:ref.value}:x));row.append(ref)}
-let btn=document.createElement('button');btn.textContent=L('حذف محلي','Remove locally');btn.onclick=()=>{if(confirm(L('حذف من الجهاز؟','Remove from device?'))&&persist(records.filter((x,j)=>j!==i))){journal();draw()}};row.append(btn);el.append(row)})}
+let btn=document.createElement('button');btn.textContent=L('حذف محلي','Remove locally');btn.onclick=()=>{if(confirm(L('حذف من الجهاز؟','Remove from device?'))&&persist(records.filter((x,j)=>j!==i))){journal();draw()}};if(r.k===6&&r.a){let link=document.createElement('button');link.textContent=L('نسخ رابط الحاوية','Copy bin link');link.onclick=async()=>{let v=location.href.split('#')[0]+'#bin='+r.a.map(x=>x.toFixed(5)).join(',');try{await navigator.clipboard.writeText(v);link.textContent=L('تم النسخ','Copied')}catch{link.textContent=v}};row.append(link)}row.append(btn);el.append(row)})}
 function bind(){
 root.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>switchTo(+b.dataset.i))
 $('issue').onclick=()=>{switchTo(0);$('kind').selectedIndex=0;$('report').scrollIntoView({block:'center'});$('kind').focus()}
@@ -391,7 +392,7 @@ function entry(k=$('kind').selectedIndex){let land=$('land').value.trim(),desc=$
 return {a:pos,k,land:k===7?'':land,desc:k===7?'':desc,time:Date.now()}}
 function save(k){let r=entry(k);if(!r)return;if(persist([r,...records.filter(x=>r.k!==7||x.k!==7)])){draw();$('fresult').textContent=L('حُفظ محلياً في سجلّي، ولم يُرسل.','Saved in My log. Not sent.');if(r.k===7)$('fwhere').textContent=L('حُفظ المخيّم • ','Camp saved • ')+coords(pos)}}
 $('camp').onclick=()=>save(7);$('save').onclick=()=>save()
-for(let id of ['fcopy','share'])$(id).onclick=async()=>{let r=entry();if(!r)return;let text=[types()[r.k],r.land,r.desc,r.a?url(r.a):'',new Date().toLocaleString()].filter(Boolean).join('\n'),data={text}
+for(let id of ['fcopy','share'])$(id).onclick=async()=>{let r=entry();if(!r)return;let text=[types()[r.k],r.land,r.desc,r.a?(r.k===6?location.href.split('#')[0]+'#bin='+r.a.map(v=>v.toFixed(5)).join(','):url(r.a)):'',new Date().toLocaleString()].filter(Boolean).join('\n'),data={text}
 if(photo&&navigator.canShare?.({files:[photo]}))data.files=[photo]
 try{if(id==='share'&&navigator.share){await navigator.share(data);$('fresult').textContent=data.files?L('مشاركة مع صورة','Shared with photo'):L('مشاركة نصية فقط','Text only')}else{await navigator.clipboard.writeText(text);$('fresult').textContent=L('نُسخ النص فقط','Text copied only')}}catch(e){if(e.name!=='AbortError')$('fresult').textContent=text}}
 }
@@ -419,6 +420,8 @@ new MutationObserver(syncAction).observe(by('tag'),{childList:true,subtree:true}
 syncAction()
 mode=location.hash==='#trip'?2:['#demo','#test'].includes(location.hash)?1:0
 render()
+let shared=location.hash.match(/^#bin=(-?\d{1,2}\.\d{5}),(-?\d{1,3}\.\d{5})$/)
+if(shared&&Math.abs(+shared[1])<=85&&Math.abs(+shared[2])<=180){z=17;locate([+shared[1],+shared[2]],L('حاوية شاركها زائر • غير مؤكدة','Shared bin • unverified'));$('kind').selectedIndex=6}
 by('lang').addEventListener('click',()=>{
 let fields=['land','desc','manual'],values=fields.map(id=>$(id).value),k=$('kind').selectedIndex
 render();fields.forEach((id,i)=>$(id).value=values[i]);$('kind').selectedIndex=k
