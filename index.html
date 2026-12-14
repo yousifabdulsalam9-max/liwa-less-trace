@@ -273,6 +273,163 @@ footer button{padding:0;min-height:36px;font-size:13px;background:transparent;te
 </details>
 <footer><button id="offline"></button><button id="demo"></button><a id="source" target="_blank" rel="noopener noreferrer" href="https://www.tadweer.ae/media/al-dhafra-mobilisation-awareness-campaign-tajmeee-waste-collection"></a><a id="guide" target="_blank" rel="noopener noreferrer" href="https://www.tadweer.ae/wp-content/uploads/2025/08/Tadweer-Group-Services-Guide.pdf#page=20"></a><a id="festivalLink" target="_blank" rel="noopener noreferrer" href="https://liwainternationalfestival.ae/en/plan-your-visit"></a></footer><p id="downloadNote" class="sub" role="status"></p>
 </main>
+<style>
+main.fieldOnly>header,main.fieldOnly>#grid,main.fieldOnly>#trip,main.fieldOnly>#tour,main>.switch{display:none!important}
+#field .hero svg{pointer-events:none}
+#field .grid{margin:0}
+#field .panel{min-width:0}
+#field .hero h2{max-width:75%}
+#field .hero button{position:relative}
+
+#field{--pine:#073f38;--lime:#dcf28b;color:#133e35;max-width:1060px;margin:auto;padding:16px;font-size:16px;line-height:1.65;display:block}
+#field *{box-sizing:border-box}#field [hidden]{display:none!important}
+#field button,#field a.act,#field select,#field input,#field textarea{font:inherit;border-radius:14px;border:1px solid #cfded6;background:white;color:var(--pine);padding:10px 14px;height:auto;width:auto;cursor:pointer;text-decoration:none;display:inline-block;min-height:46px;box-shadow:none}
+#field button:hover,#field a.act:hover{border-color:#128467}
+#field input:not([type=checkbox]),#field select,#field textarea{width:100%;min-width:0;margin:4px 0 12px}
+#field .dark,#field button[aria-pressed=true]{background:var(--pine);color:white}
+#field .hero{background:#083f38;isolation:isolate;position:relative;overflow:hidden;border-radius:26px;padding:clamp(18px,4vw,42px);color:white}
+#field .hero svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#field h2,#field h3{font-size:22px;line-height:1.5;color:inherit;margin:0 0 10px}
+#field .hero h2{font-size:clamp(25px,4vw,42px);color:white;line-height:1.45;margin:10px 0}
+#field .hero button{background:var(--lime);border:none;font-weight:bold}
+#field .flex{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+#field .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}
+#field .tiles button{text-align:start;font-weight:bold;line-height:1.5}
+#field small{display:block;font-size:13px;opacity:.85;font-weight:400}
+#field .panel{background:#fff;border:1px solid #d9e1d9;padding:18px;border-radius:20px;margin:10px 0}
+#field .grid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+#field .grid>*{min-width:0}
+#field #atlas{position:relative;overflow:hidden;background:#f3e6ca;border-radius:17px;height:325px;direction:ltr;touch-action:none;cursor:crosshair}
+#atlas img{position:absolute;width:256px!important;max-width:none!important;height:256px;border-radius:0;pointer-events:none}
+#atlas i{position:absolute;transform:translate(-50%,-50%);font: bold 15px/28px Arial;border-radius:100%;width:30px;text-align:center;background:#07574c;color:white;border:2px solid white;pointer-events:none}
+#field .note{background:#eef6eb;border-radius:14px;padding:12px;margin:8px 0;overflow-wrap:anywhere;white-space:pre-line}
+#field .warn{background:#fff0d8;padding:10px;border-radius:12px}
+#field a{color:#07564b;text-decoration:underline}
+#field summary{cursor:pointer;font-weight:bold}
+#field label{display:block;font-size:15px}
+@media(max-width:720px){#field .grid{grid-template-columns:1fr}#field .tiles{grid-template-columns:1fr 1fr}#field{padding:10px}#field .panel{padding:12px}#field #atlas{height:270px}}
+</style>
+<div id="field"></div>
+<script type="text/javascript">
+window.addEventListener('DOMContentLoaded',()=>{
+const root=document.getElementById('field'), $=id=>root.querySelector('#'+id), home=[22.97967,53.78622],key='liwa-field-v3'
+let pos=null,me=null,center=home,z=15,mode=0,records=[],pins=[],photo=null,accuracy='',en=false
+try{records=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
+const L=(a,b)=>en?b:a,types=()=>[L('تراكم نفايات','Litter'),L('حاوية ممتلئة','Overflow'),L('رمي عشوائي','Illegal dumping'),L('مخلّفات بناء','Construction debris'),L('حاوية تالفة','Damaged bin'),L('مخالفة أخرى','Other issue'),L('حاوية رصدتها','Bin I spotted'),L('مخيّمي','My camp')],coords=a=>a.map(x=>x.toFixed(5)).join(', '),url=a=>'https://www.google.com/maps/search/?api=1&query='+a.join(','),esc=a=>String(a).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function render(){
+en=document.documentElement.dir==='ltr'||document.documentElement.lang==='en'
+root.dir=en?'ltr':'rtl'
+root.innerHTML=`<div class="hero"><svg viewBox="0 0 900 260" preserveAspectRatio="xMinYMid slice" style="transform:scaleX(${en?-1:1})"><defs><linearGradient id="sandfade"><stop stop-color="#083f38" stop-opacity="0"/><stop offset=".55" stop-color="#083f38"/></linearGradient></defs><circle cx="132" cy="93" r="49" fill="#ffdc92"/><path fill="#db9453" d="M0 176Q120 83 254 155T550 122V260H0"/><path fill="#f5c583" d="M0 205Q65 205 207 142T530 206V260H0"/><path fill="#ac5937" d="M0 178Q97 152 191 224T520 175V260H0"/><path fill="#164f43" d="M0 253Q174 252 301 189T550 240V260H0"/><rect width="900" height="260" fill="url(#sandfade)"/></svg>
+<small style="color:#e3f395;letter-spacing:1px">LIWA 　/　 ${L('دليل ميداني','FIELD GUIDE')}</small>
+<h2>${L('نترك ليوا مثل ما لقيناها','Leave Liwa as you found it')}</h2>
+<button id="issue">${L('＋ جهّز بلاغاً','＋ Prepare a report')}</button></div>
+<div class="tiles">${[[L('خريطة ليوا','Liwa map'),L('الحاويات والمخيّم','Bins & camp')],[L('دليل التخلّص','Disposal guide'),L('من العبوات إلى الأثاث','Bottles to furniture')],[L('قبل المغادرة','Before leaving'),L('تفقّد المجموعة','Group check')],[L('سجلّي','My log'),L('نقاط وبلاغات','Pins & reports')]].map((a,i)=>'<button data-i="'+i+'">'+a[0]+'<small>'+a[1]+'</small></button>').join('')}</div>
+<div id="work" class="grid"><div class="panel">
+<div class="flex"><button id="gps" class="dark">◎ ${L('موقعي','Locate me')}</button><button id="base">${L('تل مرعب','Moreeb')}</button><button id="plus" aria-label="Zoom in">＋</button><button id="minus" aria-label="Zoom out">−</button></div>
+<div id="atlas"></div><small><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · ${L('اسحب للتنقّل واضغط لتثبيت نقطة','Drag to pan, tap to drop a pin')}</small>
+<div id="fstatus" role="status"></div><div id="fwhere" class="note"></div>
+<details><summary>${L('أدخل الإحداثيات يدوياً','Enter coordinates manually')}</summary><input dir="ltr" id="manual" placeholder="22.97967, 53.78622"><button id="setpin">${L('تثبيت','Set pin')}</button></details>
+<div class="flex"><button id="near">${L('بحث عن حاويات ضمن ٣ كم','Find bins within 3 km')}</button><button id="camp">${L('حفظ المخيّم','Mark camp')}</button></div>
+<small>${L('بيانات مجتمعية، لا تدلّ على الامتلاء. البحث يرسل مركز النطاق إلى Overpass. التحديد اختياري، وتحمّل الخريطة يطلب صور المنطقة من OpenStreetMap.','Community data, no live fill levels. Search sends the centre to Overpass. Location is optional. Map tiles come from OpenStreetMap.')}</small><div id="found" aria-live="polite"></div></div>
+<div class="panel" id="report"><h2>${L('شنو لاحظت؟','What did you notice?')}</h2>
+<label>${L('النوع','Category')}<select id="kind">${types().map(x=>'<option>'+x+'</option>').join('')}</select></label>
+<label>${L('أقرب معلم أو وصف الموقع','Landmark or location')}<input id="land" maxlength="130" placeholder="${L('مثلاً قرب بوابة المخيّم','Near the camp entrance')}"></label>
+<label>${L('تفاصيل إضافية','Details')}<textarea id="desc" maxlength="500" rows="2"></textarea></label>
+<label>${L('صورة اختيارية بدون وجوه أو لوحات','Optional photo without faces or plates')}<input id="pic" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<small>${L('الصورة للمعاينة والمشاركة فقط. لا تُحفظ في السجل.','Photo for preview and sharing only. Not saved in log.')}</small>
+<img hidden id="preview" style="max-width:100%;max-height:160px" alt="Preview">
+<div class="flex"><button id="save" class="dark">${L('حفظ على جهازي','Save on device')}</button><button id="share">${L('مشاركة','Share')}</button><button id="fcopy">${L('نسخ النص','Copy text')}</button></div>
+<div id="fresult" role="status"></div>
+<div class="warn">${L('الحفظ لا يرسل بلاغاً للبلدية. تواصل مع مركز اتصال حكومة أبوظبي وقدّم الموقع والتفاصيل. لا تقترب من المخلّفات الخطرة.','Saving does not notify the municipality. Contact Abu Dhabi Government with the details. Stay away from hazardous waste.')}<div class="flex"><a class="act" href="tel:800555">☎ 800555</a><a href="https://www.dmt.gov.ae/adm/ContactUs" target="_blank" rel="noopener">${L('جهات الاتصال الرسمية','Official contacts')} ↗</a></div></div></div></div>
+<div class="panel" hidden id="journal"></div>`
+bind();switchTo(mode);draw();showPlace()
+}
+const scale=()=>256*2**z,xy=([a,b])=>[(b+180)/360*scale(),(1-Math.asinh(Math.tan(a*Math.PI/180))/Math.PI)/2*scale()],ll=(x,y)=>[Math.max(-85,Math.min(85,Math.atan(Math.sinh(Math.PI*(1-2*y/scale())))*180/Math.PI)),Math.max(-180,Math.min(180,x/scale()*360-180))]
+function draw(){
+const m=$('atlas'),[x,y]=xy(center),left=x-m.clientWidth/2,top=y-m.clientHeight/2
+m.replaceChildren();$('fstatus').textContent=''
+for(let i=Math.floor(left/256);i<=(left+m.clientWidth)/256;i++)for(let j=Math.floor(top/256);j<=(top+m.clientHeight)/256;j++){
+let img=new Image();img.alt='';img.style.cssText='left:'+(256*i-left)+'px;top:'+(256*j-top)+'px';img.onerror=()=>{if(img.isConnected){img.hidden=true;$('fstatus').textContent=L('تعذّر عرض أجزاء من الخريطة. استخدم الموقع أو الإحداثيات.','Some tiles unavailable. Use GPS or coordinates.')}};img.src='https://tile.openstreetmap.org/'+z+'/'+i+'/'+j+'.png';m.append(img)}
+function mark(a,n,color){if(!a)return;let [u,v]=xy(a),i=document.createElement('i');i.textContent=n;i.style.cssText='left:'+(u-left)+'px;top:'+(v-top)+'px;background:'+color;m.append(i)}
+records.forEach(r=>mark(r.a,r.k===7?'⌂':r.k===6?'♻':'!', '#705339'));pins.forEach((r,i)=>mark(r.a,i+1,'#006d55'));mark(me,'◎','#155dc0');mark(pos,'＋','#c74424')
+}
+function showPlace(){$('fwhere').textContent=pos?coords(pos)+' '+accuracy:L('تل مرعب • عرض تقريبي فقط. حدّد موقع البلاغ أولاً.','Moreeb • approximate view. Select an actual point.')}
+function locate(a,acc=''){center=pos=a;accuracy=acc;pins=[];$('found').replaceChildren();draw();showPlace()}
+const distance=(a,b)=>Math.round(12742000*Math.asin(Math.min(1,Math.sqrt(Math.sin((a[0]-b[0])*Math.PI/360)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin((a[1]-b[1])*Math.PI/360)**2))))
+async function search(){
+let a=pos||center,el=$('found');el.textContent=L('جارٍ البحث…','Searching…')
+let list=records.filter(r=>r.k===6&&r.a).map(r=>({a:r.a,t:L('نقطة شخصية','Personal pin')})),failed=false
+try{let q='[out:json][timeout:10];nwr["amenity"~"^(waste_basket|waste_disposal|recycling)$"](around:3000,'+a.join(',')+');out center 100;',r=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q),{signal:AbortSignal.timeout(14000)}),data=await r.json()
+for(let e of data.elements){let p=e.center||e;list.push({a:[p.lat,p.lon],t:e.tags.amenity==='recycling'?L('تدوير','Recycling'):L('نفايات','Waste')})}
+}catch{failed=true}
+if(a!==(pos||center)||!el.isConnected)return
+pins=list.map(r=>({...r,d:distance(a,r.a)})).filter(r=>r.d<=3000).sort((r,s)=>r.d-s.d).slice(0,8)
+el.innerHTML='<small>'+ (failed?L('تعذّر جلب بيانات الشبكة. تظهر نقاطك فقط.','Network unavailable. Personal pins only.'):L('مسافات مستقيمة من النقطة أو مركز الخريطة','Straight-line distances from pin or centre'))+'</small>'+pins.map((r,i)=>'<div class="note">'+(i+1)+' · '+r.t+' · '+r.d+' m <a target="_blank" rel="noopener" href="'+url(r.a)+'">'+L('افتح الاتجاهات','Open map')+' ↗</a></div>').join('')
+if(!pins.length)el.append(L('لا توجد نقاط ظاهرة. اسأل المشرف أو خذ النفايات معك.','No pins shown. Ask staff or pack it out.'))
+center=a;z=13;draw()}
+function persist(next){try{localStorage.setItem(key,JSON.stringify(next));records=next;return true}catch{alert(L('تعذّر الحفظ على الجهاز','Device storage unavailable'));return false}}
+function journal(){
+let el=$('journal');el.innerHTML='<h2>'+L('على هذا الجهاز فقط','On this device')+' · '+records.length+'</h2>'+L('الأرقام المرجعية والحالة من إدخالك.','References and status are self-reported.')
+records.forEach((r,i)=>{
+let row=document.createElement('div');row.className='note';row.innerHTML='<b>'+types()[r.k]+'</b> · '+new Date(r.time).toLocaleString()+'<br>'+esc(r.land)+' '+esc(r.desc)+'<br>'+(r.a?'<a href="'+url(r.a)+'" target="_blank" rel="noopener">'+coords(r.a)+(me?' · '+distance(me,r.a)+' m':'')+' ↗</a>':'')
+if(r.k<6){let ref=document.createElement('input');ref.placeholder=L('رقم البلاغ الرسمي إن وجد','Official reference if issued');ref.value=r.ref||'';ref.maxLength=80;ref.onchange=()=>persist(records.map((x,j)=>i===j?{...x,ref:ref.value}:x));row.append(ref)}
+let btn=document.createElement('button');btn.textContent=L('حذف محلي','Remove locally');btn.onclick=()=>{if(confirm(L('حذف من الجهاز؟','Remove from device?'))&&persist(records.filter((x,j)=>j!==i))){journal();draw()}};row.append(btn);el.append(row)})}
+function bind(){
+root.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>switchTo(+b.dataset.i))
+$('issue').onclick=()=>{switchTo(0);$('kind').selectedIndex=0;$('report').scrollIntoView({block:'center'});$('kind').focus()}
+let m=$('atlas'),start
+m.onpointerdown=e=>{start=[e.clientX,e.clientY];m.setPointerCapture(e.pointerId)}
+m.onpointerup=e=>{if(!start)return;if($('fstatus').textContent.includes('أجزاء')||$('fstatus').textContent.includes('tiles')){start=null;return}let dx=e.clientX-start[0],dy=e.clientY-start[1],[x,y]=xy(center),r=m.getBoundingClientRect();start=null;if(Math.hypot(dx,dy)>6){center=ll(x-dx,y-dy);draw()}else locate(ll(x+e.clientX-r.left-r.width/2,y+e.clientY-r.top-r.height/2))}
+$('setpin').onclick=()=>{let a=$('manual').value.trim().replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replaceAll('٫','.').split(/[ ,،]+/).map(Number);if(a.length===2&&Math.abs(a[0])<=85&&Math.abs(a[1])<=180)locate(a);else $('fstatus').textContent=L('تحقّق من الإحداثيات','Check coordinates')}
+$('plus').onclick=()=>{z=Math.min(19,z+1);draw()};$('minus').onclick=()=>{z=Math.max(4,z-1);draw()}
+$('base').onclick=()=>{pos=null;center=home;z=15;pins=[];$('found').replaceChildren();draw();showPlace()}
+$('gps').onclick=()=>{let fail=()=>$('fstatus').textContent=L('تعذّر تحديد موقعك. اضغط على الخريطة أو اكتب أقرب معلم.','Location unavailable. Tap the map or enter a landmark.');if(!navigator.geolocation)return fail();$('fstatus').textContent=L('تحديد الموقع…','Locating…');navigator.geolocation.getCurrentPosition(r=>{z=16;locate(me=[r.coords.latitude,r.coords.longitude],' ± '+Math.ceil(r.coords.accuracy)+' m')},fail,{timeout:10000,enableHighAccuracy:true})}
+$('near').onclick=search
+$('pic').onchange=async e=>{photo=null;$('preview').hidden=true;let f=e.target.files[0];if(!f)return
+try{let im=await createImageBitmap(f),canvas=document.createElement('canvas'),k=Math.min(1,1200/Math.max(im.width,im.height));canvas.width=im.width*k;canvas.height=im.height*k;canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);im.close();canvas.toBlob(blob=>{if(f!==e.target.files[0]||!blob)return;photo=new File([blob],'liwa.jpg',{type:'image/jpeg'});$('preview').src=URL.createObjectURL(blob);$('preview').hidden=false},'image/jpeg',.8)}catch{$('fresult').textContent=L('تعذّر فتح الصورة','Cannot open image')}}
+function entry(k=$('kind').selectedIndex){let land=$('land').value.trim(),desc=$('desc').value.trim();if(!pos&&(!land||k>=6)){$('fresult').textContent=L('حدّد نقطة على الخريطة أو صف موقع البلاغ. حفظ المخيّم والحاوية يتطلّب نقطة.','Drop a pin or describe the issue location. Camp and bin require a pin.');$('fresult').scrollIntoView({block:'center'});return}
+return {a:pos,k,land:k===7?'':land,desc:k===7?'':desc,time:Date.now()}}
+function save(k){let r=entry(k);if(!r)return;if(persist([r,...records.filter(x=>r.k!==7||x.k!==7)])){draw();$('fresult').textContent=L('حُفظ محلياً في سجلّي، ولم يُرسل.','Saved in My log. Not sent.');if(r.k===7)$('fwhere').textContent=L('حُفظ المخيّم • ','Camp saved • ')+coords(pos)}}
+$('camp').onclick=()=>save(7);$('save').onclick=()=>save()
+for(let id of ['fcopy','share'])$(id).onclick=async()=>{let r=entry();if(!r)return;let text=[types()[r.k],r.land,r.desc,r.a?url(r.a):'',new Date().toLocaleString()].filter(Boolean).join('\n'),data={text}
+if(photo&&navigator.canShare?.({files:[photo]}))data.files=[photo]
+try{if(id==='share'&&navigator.share){await navigator.share(data);$('fresult').textContent=data.files?L('مشاركة مع صورة','Shared with photo'):L('مشاركة نصية فقط','Text only')}else{await navigator.clipboard.writeText(text);$('fresult').textContent=L('نُسخ النص فقط','Text copied only')}}catch(e){if(e.name!=='AbortError')$('fresult').textContent=text}}
+}
+const main=document.querySelector('main'),by=id=>document.getElementById(id)
+function switchTo(n){
+mode=n
+main.classList.toggle('fieldOnly',n===0||n===3)
+$('work').hidden=n!==0;$('journal').hidden=n!==3
+root.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===n)))
+if(n===3)journal()
+if(n===0)requestAnimationFrame(draw)
+if(n===0||n===3){if(!by('tour').hidden)leaveTour(true)}
+if((n===1||n===2)&&by('tour').hidden)by(n===1?'advice':'count').click()
+}
+main.before(root)
+let action=document.createElement('button')
+action.type='button'
+by('steps').after(action)
+function syncAction(){
+action.hidden=by('tour').hidden===false||!by('facts').hidden
+action.textContent=document.documentElement.lang==='ar'?'عرض الخريطة أو تجهيز بلاغ ↗':'Open map or report ↗'
+}
+action.onclick=()=>{switchTo(0);$('kind').selectedIndex=state==='full'?1:0;$('work').scrollIntoView()}
+new MutationObserver(syncAction).observe(by('tag'),{childList:true,subtree:true})
+syncAction()
+mode=location.hash==='#trip'?2:['#demo','#test'].includes(location.hash)?1:0
+render()
+by('lang').addEventListener('click',()=>{
+let fields=['land','desc','manual'],values=fields.map(id=>$(id).value),k=$('kind').selectedIndex
+render();fields.forEach((id,i)=>$(id).value=values[i]);$('kind').selectedIndex=k
+if(photo){$('preview').src=URL.createObjectURL(photo);$('preview').hidden=false}
+})
+for(let id of ['tourNav','demo','next','exit'])by(id).addEventListener('click',()=>{switchTo(by('trip').hidden?1:2);if(!by('tour').hidden)by('tour').scrollIntoView()})
+by('testing').addEventListener('toggle',()=>{if(by('testing').open&&(mode===0||mode===3)){switchTo(1);by('testing').scrollIntoView()}})
+window.addEventListener('resize',()=>{if(mode===0)draw()})
+})
+</script>
+
 <script>
 'use strict';
 const cleanPage='<!doctype html>\n'+document.documentElement.outerHTML;
