@@ -12,7 +12,7 @@ A group leaves a campsite with twelve bottles. Eight are packed for the drive ho
 | --- | --- |
 | [A full bin at Liwa Festival](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&case=festival.bottles.full) | Keep the area clear. Copy a plan with a link that restores the same choices. |
 | [A campsite with mixed waste](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&case=camp.mixed.unknown) | Check what the bin accepts. Carry waste out if unsure. |
-| [A sofa at home](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&case=home.bulky.unknown) | Copy the service name, then open TAMM. Keep furniture inside the property until collection has been coordinated. No real request is needed to test. |
+| [A sofa at home](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&case=home.bulky.unknown) | Prepare a photo and open the TAMM service directly in the selected language. Keep furniture inside the property until collection has been coordinated. No real request is needed to test. |
 | [Before you leave](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en#trip) | Enter 12 brought, 8 packed and 2 binned. Find the gap of 2. Change packed to 10 and tick all three checks. Save a PNG or share the summary. |
 
 ## What changed since Check-in 2
@@ -20,6 +20,10 @@ A group leaves a campsite with twelve bottles. Eight are packed for the drive ho
 The first prototype returned a disposal instruction. The new release also checks whether a group can account for its bottles before departure. A group uses one device and counts each bottle once. Counting more than the starting total blocks the card. Matching the total still leaves a site sweep to do. Demo counts are isolated from a real trip.
 
 The guide now has visible choices, a copyable service name, Arabic and English layouts, scenario links and a downloadable offline copy. Open the saved HTML in a browser. Public services still require a connection. The feedback card separates the guide's recommendation from the participant's own action and records whether they needed help.
+
+## Residential service update
+
+The guide now identifies households alongside visitors, embeds Noto Sans Arabic for offline reading and opens the [Tadweer Group service on TAMM](https://www.tamm.abudhabi/en/life-events/individual/HousingProperties/units/RequestforCollectionandTransferofLargeScaleWastesfromResidentialAreas) directly. The result lists photos, the published two-working-day duration and no additional fees. The service name can still be copied as a fallback. 
 
 ## How to check the evidence
 
