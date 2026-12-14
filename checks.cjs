@@ -13,9 +13,13 @@ for(let language of ['ar','en'])for(let p of places)for(let m of options(p)){
   const r=route(p,m,s,language);
   assert.equal(r.special,special);
   assert.equal(r.key,special?m:s);
-  assert.equal(r.url,special?'https://www.tamm.abudhabi/':p==='festival'?'festivalLink':'source');
+  assert.equal(r.url,special?'https://www.tamm.abudhabi/'+(language==='ar'?'ar-AE':'en')+'/life-events/individual/HousingProperties/units/RequestforCollectionandTransferofLargeScaleWastesfromResidentialAreas':p==='festival'?'festivalLink':'source');
   assert.ok([r.link,r.title,r.label,...r.steps].every(x=>x&&!x.includes('undefined')));
   if(s==='full')assert.match(r.steps[1],/بجانب|beside/);
+  if(special){
+   assert.match(r.steps[0],/صوّر|photo/i);
+   assert.equal(lang[language].facts.length,3);
+  }
   if(special)assert.match(r.steps[1],/العقار|property/);
   n++;
  }
