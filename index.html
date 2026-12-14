@@ -3,221 +3,437 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103f39">
 <title>أثر أقل | ليوا</title>
 <style>
-:root{color-scheme:light;--sand:#f5f0e7;--paper:#fffdf9;--ink:#1e322a;--green:#205646;--pale:#e8f0e8;--line:#ccd5cb;--muted:#4c6258;--accent:#945023}
-*{box-sizing:border-box}body{margin:0;background:var(--sand);font:16px/1.65 system-ui,sans-serif;color:var(--ink)}
-header{background:#193e34;color:#fff;padding:clamp(25px,7vw,58px) max(5vw,calc((100% - 984px)/2));border-bottom:5px solid #bdaf80}
-.header-tools{display:flex;justify-content:flex-end}h1{font-size:clamp(2rem,6.4vw,3.7rem);line-height:1.25;margin:.15em 0}
-header p{margin:.4em 0;color:#e1eee7}.lang{border-color:#aac7b9;background:transparent;color:#fff;font-size:.9rem}
-main{max-width:1030px;margin:auto;padding:20px}.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
-section,details{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:clamp(15px,3vw,23px);min-width:0}
-section h2,details h2{margin:0 0 11px;font-size:1.28rem}.stack{display:grid;gap:12px}.muted,small{color:var(--muted)}
-.notice{margin:0 0 14px;padding:8px 13px;border-inline-start:4px solid #a16b41;background:#f9eedd;border-radius:5px;color:#6b3f24}
-label{display:block;font-weight:700;margin:0 0 5px}select,input,textarea,button,.button{font:inherit;border:1px solid #7f9c8e;border-radius:7px;padding:8px 10px;color:var(--ink);background:white;min-height:42px}
-select,input,textarea{width:100%}textarea{resize:vertical}button,.button{cursor:pointer;display:inline-block;text-decoration:none;font-weight:700}
-button.primary,.button.primary{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.55;cursor:default}
-:focus-visible{outline:3px solid #9d4e1b;outline-offset:2px}#result{border-top:4px solid #9ba477}
-.result-label{color:var(--green);font-weight:700;font-size:.87rem;margin:0 0 6px}#result h2{font-size:1.45rem;line-height:1.4}
-#result-steps{padding-inline-start:1.3em}#result-steps li{margin:.35em 0}.actions{display:flex;gap:9px;flex-wrap:wrap}
-details{margin-top:14px}summary{cursor:pointer;font-weight:750}.feedback-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.feedback-grid .wide{grid-column:1/-1}.test-cases{margin:.7em 0;padding:10px 15px;background:var(--pale);border-radius:9px}
-.output{margin-top:10px}.status{min-height:1.4em;margin:6px 0;color:var(--green)}
-footer{padding-top:16px;color:var(--muted);font-size:.87rem}a{color:var(--green)}[hidden]{display:none!important}
-@media(max-width:690px){.grid,.feedback-grid{grid-template-columns:1fr}.feedback-grid .wide{grid-column:auto}main{padding:13px}}
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#103f39;--quiet:#48655f;--line:#d3dfd8;--paper:#f6f5ed;--green:#126b54;--mint:#d9f1d8}
+body{margin:0;font:16px/1.55 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+:lang(ar){font-family:Tahoma,Arial,sans-serif}
+main,nav{max-width:1080px;margin:auto;padding:0 24px}
+nav,header,.row,.brand,footer{display:flex;justify-content:space-between;align-items:center;gap:12px}
+nav{min-height:74px}.brand{font-weight:800;font-size:20px}.brand svg{width:40px;height:40px}
+header{background:#f6e3bd;border-radius:24px;position:relative;isolation:isolate;overflow:hidden;min-height:170px;padding:26px 32px}
+header svg{position:absolute;right:0;bottom:0;width:55%;height:100%;z-index:-1}
+[dir=rtl] header svg{left:0;right:auto;transform:scaleX(-1)}
+header div{max-width:57%}h1,h2,p{margin:0}h1{font-size:clamp(28px,3.4vw,43px);line-height:1.17;letter-spacing:-.038em;margin:7px 0 10px}h1:lang(ar){letter-spacing:0}
+h2{font-size:24px;line-height:1.3;margin:10px 0}a{color:inherit;text-underline-offset:3px}button,a.btn,select,textarea,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;background:white;padding:10px 14px;min-height:44px}
+button,a.btn{font-size:15px;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover,a.btn:hover{box-shadow:inset 0 0 0 2px #619d88}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #cc601f;outline-offset:3px}
+nav button{background:transparent;border-color:#bfcdc6}
+small,.sub{font-size:14px;color:var(--quiet)}.eyebrow{font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:.13em}.eyebrow:lang(ar){letter-spacing:0;font-size:15px}
+.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:16px;margin:18px 0}
+section,details,#tour{border-radius:21px;background:white;padding:24px;border:1px solid var(--line)}
+fieldset{border:0;margin:0 0 19px;min-width:0;padding:0}fieldset:last-child{margin:0}
+legend,label{font-weight:700;margin-bottom:9px;display:block;padding:0}legend span:first-child{font:700 12px system-ui;color:var(--green);margin-inline-end:10px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.choices button{flex-direction:column;line-height:1.35;padding:11px 5px;font-size:14px}
+.choices button[aria-pressed=true]{color:var(--ink);background:#e4f4e8;border-color:#15765f;box-shadow:inset 0 0 0 1px #15765f}
+#materials{grid-template-columns:1fr 1fr}#materials button{flex-direction:row;justify-content:start;padding-inline:11px;text-align:start}
+button svg{width:23px;height:23px;flex:none}
+#result{background:var(--ink);color:white;border:0;display:flex;flex-direction:column}
+#result .eyebrow{color:#b4e6bd}#result h2{font-size:clamp(23px,2.1vw,29px)}
+#result ol{padding-inline-start:22px;margin:5px 0 15px;color:#f2f6ed}li{padding-inline-start:4px;margin-bottom:8px}
+#result .row{margin-top:auto;flex-wrap:wrap;justify-content:flex-start;gap:9px}a.btn,.solid{background:#c3efaa;color:var(--ink);border:0}
+#result button{background:transparent;border-color:#75a095;color:white}
+#result #term{width:100%;justify-content:space-between;text-align:start;font-size:14px;margin-bottom:14px;color:#d6f5d5}
+#result small{color:#cce4d9}#result textarea{color:var(--ink)}
+summary{cursor:pointer;font-weight:750;font-size:18px}
+details{padding:18px 24px}details p{margin:12px 0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+input,select,textarea{display:block;width:100%;font-weight:400;margin-top:6px;min-width:0}textarea{resize:vertical}
+.wide{grid-column:1/-1}.solid{background:var(--ink);color:white}#card{padding-top:14px}
+footer{padding:20px 0 32px;flex-wrap:wrap;font-size:13px;color:var(--quiet);justify-content:flex-start}
+footer button{padding:0;min-height:36px;font-size:13px;background:transparent;text-decoration:underline;border:none}
+#tour{margin-top:12px;padding:14px 20px;background:#ffefce}.row{flex-wrap:wrap}
+#tour p{flex:1;min-width:180px}.dot{display:inline-block;width:10px;height:10px;background:#cb8138;border-radius:50%}
+@media(max-width:770px){
+ main,nav{padding:0 13px}nav{min-height:64px}.brand{font-size:17px;gap:7px}.brand svg{width:32px}
+ header{padding:19px;min-height:135px}header div{max-width:79%}header svg{width:42%;height:76%;opacity:.85}
+ header p{font-size:14px;max-width:83%}header h1{font-size:26px}
+ .grid{grid-template-columns:1fr;margin:12px 0;gap:12px}section,details{padding:17px}fieldset{margin-bottom:14px}
+ form{grid-template-columns:1fr}.choices button{font-size:13px;padding:9px 3px}#materials button{padding-inline:7px}
+ #result{scroll-margin-top:10px}footer{gap:8px 14px}
+}
+@media(max-width:370px){.brand{font-size:16px}nav button{padding:7px}nav .row{gap:4px}header div{max-width:100%}header svg{opacity:.35}#materials svg{display:none}}
+@media print{nav button,details,footer,header svg,#result button,#tour{display:none!important}#result,#result ol,#result small,#result .eyebrow{color:#103f39}}
+.switch{background:#e5e9df;border-radius:15px;display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin:16px 0}
+.switch button{background:none;border:0;color:var(--quiet)}
+.switch button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 2px 5px #0d392017}
+#trip{margin-bottom:16px}.tripgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:24px}
+#rows{margin-top:14px}.numberRow{padding:9px 0;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.numberRow label{margin:0;font-size:15px;flex:1}
+.step{display:flex;gap:4px;align-items:center}.step button{width:42px;background:#ecf4ec;font-size:20px;padding:3px}
+.step input{width:64px;margin:0;text-align:center;font-size:17px;padding:5px;appearance:textfield;font-weight:bold}
+.step input::-webkit-inner-spin-button{appearance:none}
+.meter{background:var(--ink);color:white;border-radius:17px;display:grid;justify-items:center;align-content:center;padding:24px;text-align:center}
+.meter p{color:#d3e6da;font-size:15px}
+#ring{background:conic-gradient(#c3efaa var(--portion),#39625b 0);width:135px;height:135px;border-radius:100%;display:grid;place-items:center}
+#ring strong{background:var(--ink);width:116px;height:116px;display:grid;place-items:center;border-radius:100%;font:bold 23px system-ui}
+#checks{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+#checks label{display:flex;align-items:center;gap:8px;background:#f4f5ef;padding:11px;border-radius:12px;margin:0;flex:1;font-size:14px;cursor:pointer}
+#checks input{width:20px;height:20px;min-height:0;margin:0;accent-color:#126b54;flex:none}
+#local{margin-top:16px}#tripStatus{color:#126b54}
+#offline{font-weight:700}
+@media(max-width:770px){.tripgrid{grid-template-columns:1fr;gap:10px}#checks{display:grid}#ring{width:95px;height:95px}#ring strong{width:80px;height:80px;font-size:16px}.meter{padding:16px}.switch button{font-size:14px;padding:7px 3px}.step button{width:38px}.step input{width:52px}#rows label{font-size:14px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="header-tools"><button type="button" class="lang" id="language">English</button></div>
-  <h1 data-text="title">أثر أقل | ليوا</h1>
-  <p data-text="subtitle"></p>
-</header>
+<nav>
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#103f39"/><circle cx="26" cy="12" r="5" fill="#ffcb75"/><path d="M6 25Q14 13 22 22T35 21M8 30Q14 22 21 28T33 28" stroke="#c2edaa" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span id="name"></span></div>
+<div class="row"><button id="tourNav">▷</button><button id="lang">English</button></div>
+</nav>
 <main>
-  <p class="notice" data-text="notice"></p>
-  <div class="grid">
-    <section aria-labelledby="setup-title" class="stack">
-      <h2 id="setup-title" data-text="setup"></h2>
-      <div><label for="place" data-text="place"></label><select id="place"></select></div>
-      <div><label for="material" data-text="material"></label><select id="material"></select></div>
-      <div id="availability"><label for="condition" data-text="condition"></label><select id="condition"></select></div>
-    </section>
-    <section id="result" aria-labelledby="result-title" aria-live="polite">
-      <p class="result-label" id="result-label"></p>
-      <h2 id="result-title"></h2>
-      <ol id="result-steps"></ol>
-      <div class="actions">
-        <a class="button primary" id="service" target="_blank" rel="noopener noreferrer"></a>
-        <button id="share" type="button" data-text="share"></button>
-      </div>
-      <p id="copy-status" class="status" role="status"></p>
-      <textarea id="share-text" rows="4" readonly hidden aria-label="Shareable handoff"></textarea>
-    </section>
-  </div>
-  <details>
-    <summary data-text="testTitle"></summary>
-    <p data-text="testIntro"></p>
-    <div class="test-cases" id="test-cases"></div>
-    <form id="feedback" class="feedback-grid">
-      <div><label for="tester" data-text="tester"></label><input id="tester" maxlength="60"></div>
-      <div><label for="role" data-text="role"></label><input id="role" maxlength="100" required></div>
-      <div class="wide"><label for="comment" data-text="comment"></label><textarea id="comment" maxlength="800" rows="3" required></textarea></div>
-      <div class="wide"><button class="primary" type="submit" data-text="buildRecord"></button></div>
-    </form>
-    <div id="test-output" class="output" hidden>
-      <label for="record" data-text="record"></label>
-      <textarea id="record" readonly rows="7"></textarea>
-    </div>
-  </details>
-  <footer>
-    <span data-text="sources"></span>
-    <a data-text="tadweer" href="https://www.tadweer.ae/media/al-dhafra-mobilisation-awareness-campaign-tajmeee-waste-collection" target="_blank" rel="noopener noreferrer"></a>
-    · <a data-text="festival" href="https://liwainternationalfestival.ae/en/plan-your-visit" target="_blank" rel="noopener noreferrer"></a>
-  </footer>
+<header><div><span class="eyebrow" id="region"></span><h1 id="headline"></h1><p id="note"></p></div>
+<svg viewBox="0 0 520 180" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<circle cx="372" cy="76" r="50" fill="#f6ae50"/>
+<path fill="#f1c88b" d="M0 180Q90 122 156 132T321 106T520 92V180"/>
+<path fill="#de905a" d="M75 180Q242 65 336 118T520 112V180"/>
+<path d="M99 180Q183 119 267 119T439 180" fill="#efb169"/>
+<path d="M224 180Q291 137 360 141Q453 146 520 108V180" fill="#b9613e"/>
+<g fill="#18483e"><path d="M311 159L354 109L397 159Z"/><path fill="#ffe0a4" d="M333 159L354 113L370 159Z"/><path d="M354 114V159H370Z"/><path d="M351 111V85L378 92L353 99V111"/>
+<path d="M405 158Q427 128 425 77L431 79Q432 129 415 158Z"/>
+<path d="M428 82Q400 63 380 89Q400 79 427 86Q403 82 397 111Q410 95 429 85Q445 102 446 116Q456 98 434 82Q462 77 474 96Q469 64 431 77Q443 54 464 56Q440 43 426 75Q414 44 390 54Q414 58 428 82"/>
+<path d="M164 180Q295 143 374 154T520 132V180"/>
+</g><path d="M257 52q13 -4 21 6q3 -13 16 -14M303 33q7 -2 11 4q2 -7 9 -8" fill="none" stroke="#18483e" stroke-width="3" stroke-linecap="round"/>
+</svg>
+</header>
+<div id="tour" class="row" hidden><span class="dot"></span><p id="caption"></p><button id="next"></button><button id="exit"></button></div>
+<div class="switch" role="group" aria-label="Liwa">
+<button id="advice" aria-pressed="true"></button>
+<button id="count" aria-pressed="false"></button>
+</div>
+<section id="trip" hidden>
+<div class="tripgrid">
+<div>
+<span id="counterLabel" class="eyebrow"></span>
+<h2 id="counterTitle"></h2><p class="sub" id="counterNote"></p>
+<div id="rows"></div>
+</div>
+<div class="meter">
+<div id="ring"><strong id="ratio" dir="ltr"></strong></div>
+<h2 id="verdict" role="status"></h2><p id="hint"></p>
+</div>
+</div>
+<div id="checks"></div>
+<div class="row">
+<div class="row"><button class="solid" id="saveImage"></button><button id="sendTrip"></button></div>
+<button id="clear"></button>
+</div>
+<p class="sub" id="local"></p><p role="status" id="tripStatus"></p>
+<textarea id="backup" aria-label="Trip summary" readonly rows="6" hidden></textarea>
+</section>
+<div class="grid" id="grid">
+<section id="choices">
+<fieldset><legend><span>01</span><span id="where"></span></legend><div id="places" class="choices"></div></fieldset>
+<fieldset><legend><span>02</span><span id="what"></span></legend><div id="materials" class="choices"></div></fieldset>
+<fieldset id="bin"><legend><span>03</span><span id="status"></span></legend><div id="states" class="choices"></div></fieldset>
+</section>
+<section id="result" aria-live="polite" aria-atomic="true">
+<span id="tag" class="eyebrow"></span><h2 id="action"></h2>
+<ol id="steps"></ol>
+<button id="term" hidden></button>
+<div class="row"><a class="btn" target="_blank" rel="noopener noreferrer" id="service"></a><button id="copy"></button></div>
+<small role="status" id="message"></small><textarea id="fallback" readonly hidden rows="5" aria-label="Copy text"></textarea>
+</section></div>
+<details id="testing"><summary id="testTitle"></summary><p id="intro"></p>
+<form id="feedback">
+<label><span id="roleLabel"></span><input required maxlength="80" id="role" dir="auto" autocomplete="off"></label>
+<label><span id="doneLabel"></span><select id="done" required></select></label>
+<label class="wide"><span id="choiceLabel"></span><textarea rows="2" required maxlength="400" id="choice" dir="auto"></textarea></label>
+<label class="wide"><span id="commentLabel"></span><textarea rows="2" required maxlength="500" id="comment" dir="auto"></textarea></label>
+<div class="row wide"><button class="solid" id="build" type="submit"></button><small id="privacy"></small></div>
+</form>
+<div id="card" hidden><textarea dir="auto" id="record" aria-label="Feedback card" readonly rows="9"></textarea><button id="copyCard"></button> <span role="status" id="cardStatus"></span></div>
+</details>
+<footer><button id="offline"></button><button id="demo"></button><a id="source" target="_blank" rel="noopener noreferrer" href="https://www.tadweer.ae/media/al-dhafra-mobilisation-awareness-campaign-tajmeee-waste-collection"></a><a id="guide" target="_blank" rel="noopener noreferrer" href="https://www.tadweer.ae/wp-content/uploads/2025/08/Tadweer-Group-Services-Guide.pdf#page=20"></a><a id="festivalLink" target="_blank" rel="noopener noreferrer" href="https://liwainternationalfestival.ae/en/plan-your-visit"></a></footer><p id="downloadNote" class="sub" role="status"></p>
 </main>
 <script>
 'use strict';
-const texts = {
- ar: {
-  title:'أثر أقل | ليوا',subtitle:'اعرف الخطوة المناسبة للمخلّفات قبل أن تغادر مكانك.',setup:'حدّد حالتك',
-  notice:'نموذج للاختبار · اختر حالة افتراضية لنقطة الجمع. الروابط الرسمية حقيقية، وحالة الحاويات في النموذج افتراضية.',
-  place:'أين أنت؟',material:'ماذا تريد أن تتصرّف به؟',condition:'حالة نقطة الجمع في السيناريو',
-  places:{festival:'في مهرجان ليوا',camp:'في مخيّم أو طلعة برّ',home:'في الحي السكني'},
-  materials:{bottles:'عبوات مشروبات فارغة',mixed:'مخلّفات عادية مختلطة',bulky:'أثاث منزلي كبير',garden:'مخلّفات تقليم حديقة منزلية'},
-  conditions:{unknown:'أحتاج التأكّد',available:'حاوية مناسبة ومتاحة في السيناريو',full:'الحاوية المناسبة ممتلئة'},
-  category:'الخطوة التالية',official:'الخدمة الرسمية',share:'انسخ الخطة لمجموعتك',copied:'تم نسخ خطة التصرف.',selectCopy:'انسخ النص الظاهر وأرسله للمجموعة.',
-  testTitle:'جرّبها عن بُعد وسجّل رأيك',testIntro:'نفّذ حالة واحدة على الأقل، ثم اكتب ملاحظتك بنفسك وأرسل بطاقة الاختبار للمشارك في الهاكاثون.',
-  testCases:['زائر عندك عبوات فارغة والحاوية المناسبة ممتلئة. حدّد كيف تتصرف.','مقيم يريد التخلّص من أثاث كبير. حدّد الخدمة التي يبدأ منها.'],
-  tester:'اسم أو رمز المشارك (اختياري)',role:'دورك أو صلتك بالمشكلة',comment:'ما الإجراء الذي وصلت إليه؟ وما الذي كان واضحاً أو صعباً؟',
-  buildRecord:'جهّز بطاقة اختباري',record:'بطاقة الملاحظات للنسخ والإرسال',sources:'المصادر',tadweer:'جمع النفايات في الظفرة',festival:'دليل زيارة مهرجان ليوا',
-  festivalLink:'افتح دليل المهرجان الرسمي',tammLink:'افتح منصة تم',contactLink:'افتح دليل خدمات تدوير',
-  availableTitle:'استخدم الحاوية المخصّصة',availableOne:'تأكّد من أن ملصق الحاوية يطابق النوع الذي اخترته.',availableTwo:'ضع المخلّفات داخل الحاوية المخصّصة لهذا النوع.',
-  fullTitle:'احتفظ بالمخلّفات حتى تجد نقطة متاحة',fullOne:'خذ المخلّفات معك في كيس مغلق، واترك محيط الحاوية خالياً.',fullTwo:'اسأل المشرف عن حاوية أخرى تقبل النوع نفسه أو احتفظ بالكيس حتى تصل إلى نقطة مناسبة.',
-  unknownTitle:'تحقّق من الحاوية قبل استخدامها',unknownOne:'اسأل مشرف الموقع أو راجع الملصق لتتأكد من نوع المخلّفات المقبول.',unknownTwo:'إذا تعذّر عليك التأكد أو كانت الحاوية ممتلئة، احتفظ بالكيس حتى تصل إلى نقطة مناسبة.',
-  bulkyTitle:'اطلب جمع المخلّفات المنزلية كبيرة الحجم',gardenTitle:'اطلب جمع مخلّفات الحديقة المنزلية',
-  homeOne:'في منصة تم، ابحث عن خدمة جمع النفايات كبيرة الحجم والخضراء من المناطق السكنية.',homeTwo:'اتّبع تعليمات الخدمة الرسمية لترتيب الجمع وتسليم المخلّفات.',
-  testRecord:'بطاقة اختبار عن بُعد',observed:'النتيجة التي عرضها النموذج',time:'مدة الجلسة بالثواني حتى كتابة الرد'
- },
- en: {
-  title:'Less Trace | Liwa',subtitle:'Find the next step for your waste before leaving.',setup:'Tell us your situation',
-  notice:'Test prototype · Select a simulated collection-point status. The official links are real and the bin status is simulated.',
-  place:'Where are you?',material:'What do you need to dispose of?',condition:'Collection-point status in the scenario',
-  places:{festival:'Liwa International Festival',camp:'Campsite or desert outing',home:'Residential neighbourhood'},
-  materials:{bottles:'Empty drink bottles',mixed:'Mixed everyday waste',bulky:'Bulky household furniture',garden:'Home garden trimmings'},
-  conditions:{unknown:'Needs checking',available:'Suitable container available in this scenario',full:'The suitable container is full'},
-  category:'Next action',official:'Official service',share:'Copy plan for your group',copied:'The handoff plan was copied.',selectCopy:'Copy the plan below and send it to your group.',
-  testTitle:'Try it remotely and give feedback',testIntro:'Complete at least one scenario. Write what happened and share your feedback card with the hackathon participant.',
-  testCases:['You are a visitor with empty bottles and the designated container is full. Find the next action.','You are a resident with bulky furniture to dispose of. Find the official service.'],
-  tester:'Tester name or identifier (optional)',role:'Your role or link to the problem',comment:'What action did you find? What was easy or unclear?',
-  buildRecord:'Prepare my test record',record:'Feedback card to copy and share',sources:'Sources',tadweer:'Al Dhafra collection services',festival:'Liwa International Festival visitor guide',
-  festivalLink:'Open the official festival guide',tammLink:'Open TAMM',contactLink:'Open Tadweer’s service guide',
-  availableTitle:'Use the designated container',availableOne:'Check that the label allows the type you selected.',availableTwo:'Put the waste in the designated container for that type.',
-  fullTitle:'Carry the waste until an appropriate point is available',fullOne:'Keep it in a closed bag and leave the area beside the full container clear.',fullTwo:'Ask site staff where another container accepts the same type, or take the bag with you until you reach a suitable point.',
-  unknownTitle:'Check the container before using it',unknownOne:'Read the container label or ask site staff which materials are accepted.',unknownTwo:'If the status is uncertain or the container is full, keep the bag until you reach an appropriate point.',
-  bulkyTitle:'Request bulky household waste collection',gardenTitle:'Request home garden waste collection',
-  homeOne:'In TAMM, search for bulky and green waste collection from residential areas.',homeTwo:'Follow the instructions in the official service to arrange collection and hand off the items.',
-  testRecord:'Remote prototype test',observed:'Action shown by the prototype',time:'Seconds from opening the prototype to completing feedback'
- }
+const cleanPage='<!doctype html>\n'+document.documentElement.outerHTML;
+const $ = id => document.getElementById(id);
+const icons = {
+ festival:'M3 20h18M5 19l7-11 7 11M12 8V2l7 2-7 2M10 20l2-6 2 6',
+ camp:'M2 20h20L12 4 2 20ZM8 20l4-9 4 9M10 2l2 2 2-2',
+ home:'M2 11l10-9 10 9M5 9v12h14V9M10 21v-7h4v7',
+ bottles:'M9 3h6M10 3v4l-2 3v10q0 1 1 1h6q1 0 1-1V10l-2-3V3M8 12h8M8 17h8',
+ mixed:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7',
+ bulky:'M5 10V7q0-3 3-3h8q3 0 3 3v3M6 15h12v-3a2 2 0 0 1 4 0v7H2v-7a2 2 0 0 1 4 0v3M5 19v2M19 19v2',
+ garden:'M20 3C20 17 16 22 6 17 2 6 13 6 20 3ZM3 21l12-12',
+ unknown:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 4 3l-1 1v1M12 17h.1',
+ available:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6',
+ full:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M7 12h10'
 };
-const links = {
- festival:'https://liwainternationalfestival.ae/en/plan-your-visit',
- tamm:'https://www.tamm.abudhabi/',
- contact:'https://www.tadweer.ae/wp-content/uploads/2025/08/Tadweer-Group-Services-Guide.pdf#page=23'
-};
-let locale = 'ar';
-const startedAt = Date.now();
-const byId = id => document.getElementById(id);
-const selected = () => ({place:byId('place').value,material:byId('material').value,condition:byId('condition').value});
-function renderOptions(id, labels, keys) {
- const select = byId(id);
- const previous = select.value;
- select.replaceChildren(...keys.map(key => new Option(labels[key],key)));
- if (keys.includes(previous)) select.value = previous;
-}
-function chooseAction(place, material, condition) {
- if (place === 'home' && ['bulky','garden'].includes(material)) {
-  return {label:'official',title:material === 'bulky' ? 'bulkyTitle' : 'gardenTitle',steps:['homeOne','homeTwo'],link:'tamm',linkLabel:'tammLink'};
- }
- const link = place === 'festival' ? 'festival' : 'contact';
- const result = {
-  available:{title:'availableTitle',steps:['availableOne','availableTwo']},
-  full:{title:'fullTitle',steps:['fullOne','fullTwo']},
-  unknown:{title:'unknownTitle',steps:['unknownOne','unknownTwo']}
- }[condition];
- return {label:'category',...result,link,linkLabel:link === 'festival' ? 'festivalLink' : 'contactLink'};
-}
-function refreshMaterials() {
- const keys = byId('place').value === 'home' ? ['bottles','mixed','bulky','garden'] : ['bottles','mixed'];
- renderOptions('material',texts[locale].materials,keys);
-}
-function renderResult() {
- const t = texts[locale];
- const {place,material,condition} = selected();
- const action = chooseAction(place,material,condition);
- byId('availability').hidden = action.link === 'tamm';
- byId('result-label').textContent = t[action.label];
- byId('result-title').textContent = t[action.title];
- byId('result-steps').replaceChildren(...action.steps.map(key => {
-  const item = document.createElement('li');
-  item.textContent = t[key];
-  return item;
- }));
- byId('service').href = links[action.link];
- byId('service').textContent = t[action.linkLabel];
- byId('copy-status').textContent = '';
- byId('share-text').hidden = true;
- byId('test-output').hidden = true;
-}
-function renderLanguage() {
- const t = texts[locale];
- document.documentElement.lang = locale;
- document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
- document.title = t.title;
- byId('language').textContent = locale === 'ar' ? 'English' : 'العربية';
- document.querySelectorAll('[data-text]').forEach(el => {el.textContent = t[el.dataset.text];});
- renderOptions('place',t.places,Object.keys(t.places));
- refreshMaterials();
- renderOptions('condition',t.conditions,Object.keys(t.conditions));
- byId('test-cases').textContent = t.testCases.join(' ');
- renderResult();
-}
-async function sharePlan() {
- const t = texts[locale];
- const {place,material,condition} = selected();
- const action = chooseAction(place,material,condition);
- const plan = [t.title,t.places[place] + ' · ' + t.materials[material],t[action.title],...action.steps.map(key => t[key]),links[action.link]].join('\n');
- try {
-  await navigator.clipboard.writeText(plan);
-  byId('copy-status').textContent = t.copied;
- } catch {
-  byId('share-text').value = plan;
-  byId('share-text').hidden = false;
-  byId('share-text').select();
-  byId('copy-status').textContent = t.selectCopy;
- }
-}
-byId('language').addEventListener('click',() => {locale = locale === 'ar' ? 'en' : 'ar';renderLanguage();});
-byId('place').addEventListener('change',() => {refreshMaterials();renderResult();});
-byId('material').addEventListener('change',renderResult);
-byId('condition').addEventListener('change',renderResult);
-byId('share').addEventListener('click',sharePlan);
-byId('feedback').addEventListener('submit',event => {
- event.preventDefault();
- const t = texts[locale];
- const {place,material,condition} = selected();
- const action = chooseAction(place,material,condition);
- const selection = [t.places[place],t.materials[material]];
- if (action.link !== 'tamm') selection.push(t.conditions[condition]);
- byId('record').value = [
-  t.testRecord, t.tester + ' — ' + byId('tester').value.trim(), t.role + ' — ' + byId('role').value.trim(),
-  selection.join(' · '), t.observed + ' — ' + t[action.title],
-  t.time + ' — ' + Math.round((Date.now()-startedAt)/1000), byId('comment').value.trim()
- ].join('\n');
- byId('test-output').hidden = false;
- byId('record').focus();
- byId('record').select();
+const symbol = key => '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="'+icons[key]+'"/></svg>';
+const term = 'Green Waste or Bulky Waste Removal from Households';
+const lang = {
+en:{
+ name:'Less Trace | Liwa',region:'Al Dhafra  /  UAE',headline:'What do I do with my waste?',note:'Choose a scenario. Bin conditions are simulated, with no live tracking.',
+ where:'Where are you?',what:'What are you disposing of?',status:'What does the bin look like?',
+ festival:'Liwa Festival',camp:'Campsite',home:'At home',bottles:'Empty bottles',mixed:'Mixed waste',bulky:'Furniture / sofa',garden:'Garden cuttings',
+ unknown:'Not sure',available:'Available',full:'Full',copy:'Copy plan',source:'Al Dhafra collection',guide:'Tadweer guide · p. 20',festivalLink:'Festival guide',
+ open:'Open TAMM',search:'Copy service name',copied:'Copied',manual:'Select the text and copy it manually.',
+ testTitle:'Test the guide and share feedback',intro:'Try one case yourself. You have bottles at a full bin at Liwa Festival, or a sofa to remove from your home. Do not submit a real request. Copy the card and return it to the person who shared the link.',
+ roleLabel:'Your role or link to the problem',doneLabel:'Did you find a next step?',choiceLabel:'What would you actually do next?',commentLabel:'What was clear or confusing? What would you change?',
+ outcomes:['Choose one','Yes, on my own','Yes, with help','No'],build:'Create feedback card',privacy:'No names or contact details. Nothing is sent automatically.',copyCard:'Copy feedback card',
+ demo:'▶ Guided demo',next:'Next',exit:'Exit',end:'Finish',shown:'Guide displayed',session:'Session time including writing (s)',
+ tour:['A visitor has empty bottles at Liwa Festival. Check the selected bin condition.','The bin is full. The plan changes to carrying the bottles out.','At a campsite, an available bin still needs a matching label.','A resident has a sofa. Copy the service name before opening TAMM.','Garden cuttings follow the same collection channel. The guide never books a pickup.'],
+ titles:{full:'Take it with you. Keep the area clear.',unknown:'Check the label before you use the bin.',available:'Use the matching bin.',bulky:'Arrange sofa or furniture pickup on TAMM.',garden:'Arrange garden waste pickup on TAMM.'},
+ bottle:'Keep the empty bottles together. Look for a label that accepts these bottles.',mixedHint:'Keep mixed waste in a closed bag. Look for a general waste bin.',
+ fullHint:'Leave nothing beside the full bin. ',campHint:'Carry it out of camp until you reach a suitable collection point.',festivalHint:'Ask event staff for another suitable bin or take it with you.',homeHint:'Use another suitable bin with space. Keep the waste with you until then.',
+ check:'If you cannot confirm what is accepted, keep the waste with you.',use:'If the label matches and there is room, place it inside. Otherwise take it with you.',
+ route:'Sign in to TAMM with UAE PASS. Search for the service below under Tadweer Group → Housing & Properties → Units.',
+ wait:'Keep the item on your property until the field team has coordinated collection.',gardenWait:'Keep cuttings on your property until the field team has coordinated collection.'
+},
+ar:{
+ name:'أثر أقل | ليوا',region:'الظفرة  /  الإمارات',headline:'وين أحطّ المخلّفات؟',note:'اختر حالة افتراضية للتجربة. لا توجد متابعة مباشرة للحاويات.',
+ where:'أين أنت؟',what:'ما الذي تريد التخلّص منه؟',status:'ما حالة الحاوية؟',
+ festival:'مهرجان ليوا',camp:'المخيّم',home:'المنزل',bottles:'عبوات فارغة',mixed:'نفايات مختلطة',bulky:'أثاث أو كنبة',garden:'مخلّفات الحديقة',
+ unknown:'غير متأكد',available:'متاحة',full:'ممتلئة',copy:'انسخ الخطة',source:'الجمع في الظفرة',guide:'دليل تدوير · ص ٢٠',festivalLink:'دليل المهرجان',
+ open:'افتح منصة تم',search:'انسخ اسم الخدمة',copied:'تم النسخ',manual:'حدّد النص وانسخه يدوياً.',
+ testTitle:'جرّب الدليل وشارك رأيك',intro:'جرّب بنفسك حالة عبوات عند حاوية ممتلئة في مهرجان ليوا، أو كنبة قديمة في المنزل. لا تقدّم طلباً حقيقياً. انسخ البطاقة وأرسلها لمن شارك الرابط معك.',
+ roleLabel:'ما صلتك بالمشكلة؟',doneLabel:'هل عرفت الخطوة التالية؟',choiceLabel:'ماذا ستفعل فعلياً؟',commentLabel:'ما الذي كان واضحاً أو مربكاً؟ وماذا تقترح؟',
+ outcomes:['اختر إجابة','نعم، بمفردي','نعم، بمساعدة','لا'],build:'جهّز بطاقة اختباري',privacy:'بدون أسماء أو بيانات تواصل. لا يُرسل شيء تلقائياً.',copyCard:'انسخ بطاقة الاختبار',
+ demo:'▶ عرض توضيحي',next:'التالي',exit:'خروج',end:'إنهاء',shown:'ما عرضه الدليل',session:'مدة الجلسة مع الكتابة بالثواني',
+ tour:['زائر لديه عبوات فارغة في مهرجان ليوا. راجع حالة الحاوية المختارة.','الحاوية ممتلئة. تتغيّر الخطة إلى أخذ العبوات معك.','في المخيّم تحقّق من الملصق حتى لو كانت الحاوية متاحة.','لدى المقيم كنبة قديمة. انسخ اسم الخدمة قبل فتح منصة تم.','مخلّفات الحديقة لها قناة الجمع نفسها. لا يحجز الدليل موعداً.'],
+ titles:{full:'خذها معك واترك محيط الحاوية نظيفاً.',unknown:'تحقّق من الملصق أولاً.',available:'استخدم الحاوية المخصّصة.',bulky:'رتّب جمع الأثاث أو الكنبة عبر «تم».',garden:'رتّب جمع مخلّفات الحديقة عبر «تم».'},
+ bottle:'اجمع العبوات الفارغة معاً وابحث عن ملصق يسمح بهذا النوع من العبوات.',mixedHint:'ضع النفايات المختلطة في كيس مغلق وابحث عن حاوية للنفايات العامة.',
+ fullHint:'لا تترك شيئاً بجانب الحاوية الممتلئة. ',campHint:'خذ المخلّفات معك عند مغادرة المخيّم حتى تجد نقطة مناسبة.',festivalHint:'اسأل مشرف المهرجان عن حاوية أخرى مناسبة أو خذ المخلّفات معك.',homeHint:'استخدم حاوية مناسبة أخرى فيها متسع واحتفظ بالمخلّفات معك حتى تجدها.',
+ check:'إذا لم تتأكد من النوع المقبول فاحتفظ بالمخلّفات معك.',use:'ضعها داخل الحاوية إذا طابق الملصق نوعها وكان هناك متّسع، وإلا فخذها معك.',
+ route:'سجّل الدخول إلى «تم» بالهوية الرقمية. ابحث عن خدمة إزالة النفايات الخضراء أو كبيرة الحجم من المنازل. يمكنك نسخ اسمها بالإنجليزية أدناه.',
+ wait:'أبقِ الأثاث داخل حدود العقار حتى تنسّق مع فريق الجمع.',gardenWait:'أبقِ مخلّفات التقليم داخل حدود العقار حتى تنسّق مع فريق الجمع.'
+}};
+Object.assign(lang.en,{
+ tripTest:'Try a group of 12 bottles. Pack 8, put 2 in a suitable bin and explain what remains to be done. Share your card with the person who asked you to test.',advice:'Disposal guide',count:'Before you leave',counterLabel:'Group bottle check',counterTitle:'Did every bottle make it back?',
+ counterNote:'Count each bottle once, including unopened ones. Use one device per group.',
+ nums:['Brought to the site','Packed to take back','Placed in a suitable bin'],
+ checks:['Checked under seats and mats','Checked around the camp','Packed remaining waste'],
+ start:'Enter the number you brought',missing:'Still unaccounted for',excess:'Check for double counting',finish:'Every bottle accounted for',sweep:'Complete the site check',
+ first:'Count your group’s bottles before you unpack.',look:'Check the site and your bags, then update the count.',fix:'Packed and binned bottles exceed the starting count.',all:'Counts match and all three checks are marked.',more:'The counts match. Check the site before leaving.',
+ saveImage:'Save trip card',sendTrip:'Share summary',clear:'Reset',confirm:'Reset counts and checklist on this device?',local:'Self-reported counts on this device only. No location collected. This does not verify recycling.',noStore:'Storage unavailable. Counts last only for this session.',
+ offline:'Save offline copy ↓',download:'Open the saved HTML file in a browser. Official links need internet.',sample:'Example only',sampleNote:'A group brought 12 bottles. Ten are accounted for, so two still need to be found.',
+ tourNav:'Demo',tripName:'Group departure check',tripCase:'Group check',progress:'Site checks',invalid:'Correct the starting count before sharing.',userdata:'Self-reported • No independent verification',saved:'Download requested.',goCount:'Check bottle count',plan:'Scenario'
 });
-renderLanguage();
+Object.assign(lang.ar,{
+ tripTest:'جرّب رحلة فيها ١٢ عبوة. احزم ٨ وضع ٢ في حاوية مناسبة ثم اشرح ما تبقّى. شارك بطاقتك مع من طلب منك الاختبار.',advice:'دليل التخلّص',count:'قبل المغادرة',counterLabel:'تفقّد عبوات المجموعة',counterTitle:'حسبتوا كل العبوات؟',
+ counterNote:'احسبوا كل عبوة مرة واحدة، حتى لو لم تُفتح. استخدموا جهازاً واحداً للمجموعة.',
+ nums:['أحضرنا إلى الموقع','حزمنا للعودة معنا','وضعنا بحاوية مناسبة'],
+ checks:['تفقّدنا تحت المقاعد والفرش','تفقّدنا محيط المخيّم','حزمنا بقية المخلّفات'],
+ start:'أدخل عدد العبوات التي أحضرتموها',missing:'عبوات لم تُحسَب بعد',excess:'تحقّق من تكرار العدّ',finish:'كل العبوات محسوبة',sweep:'أكمل تفقّد المكان',
+ first:'عُدّ عبوات المجموعة قبل تفريغ الأغراض.',look:'تفقّدوا الموقع والحقائب ثم حدّثوا العدد.',fix:'مجموع العبوات المحزومة والمودعة أكبر من العدد الأصلي.',all:'تطابقت الأعداد وأكملتم خطوات التفقّد الثلاث.',more:'تطابقت الأعداد. تفقّدوا المكان قبل المغادرة.',
+ saveImage:'احفظ بطاقة الرحلة',sendTrip:'شارك الملخّص',clear:'تصفير',confirm:'تصفير العدّاد وقائمة التفقّد على هذا الجهاز؟',local:'الأعداد بتصريحكم على هذا الجهاز فقط. لا نجمع موقعكم ولا نتحقّق من إعادة التدوير.',noStore:'الحفظ غير متاح. تبقى الأعداد لهذه الجلسة فقط.',
+ offline:'احفظ نسخة بلا إنترنت ↓',download:'افتح ملف HTML المحفوظ بالمتصفح. الروابط الرسمية تحتاج إنترنت.',sample:'مثال توضيحي',sampleNote:'أحضرت مجموعة ١٢ عبوة وحسبت ١٠ منها. ما زال عليها العثور على عبوتين.',
+ tourNav:'عرض',tripName:'تفقّد المجموعة قبل المغادرة',tripCase:'تفقّد المجموعة',progress:'خطوات التفقّد',invalid:'صحّح العدد الأصلي قبل المشاركة.',userdata:'أعداد ذاتية من المجموعة دون تحقّق مستقل',saved:'تم طلب تنزيل الملف.',goCount:'تفقّد عدد العبوات',plan:'الحالة'
+});
+const places=['festival','camp','home'], everyday=['bottles','mixed'], states=['unknown','available','full'];
+const fromURL=new URLSearchParams(location.search);
+let locale=fromURL.get('lang')==='en'||location.hash==='#demo'?'en':'ar';
+let place='festival',material='bottles',state='unknown',mode='guide',tour=-1;
+const t=()=>lang[locale], started=Date.now();
+const page='https://yousifabdulsalam9-max.github.io/liwa-less-trace/';
+const options=p=>p==='home'?[...everyday,'bulky','garden']:everyday;
+function route(p,m,s,l){
+ const a=lang[l], special=p==='home'&&['bulky','garden'].includes(m);
+ const key=special?m:s, label=[a[p],a[m]];
+ if(!special)label.push(a[s]);
+ const steps=special?[a.route,m==='garden'?a.gardenWait:a.wait]:
+ [m==='bottles'?a.bottle:a.mixedHint,s==='full'?a.fullHint+a[p+'Hint']:s==='available'?a.use:a.check];
+ const url=special?'https://www.tamm.abudhabi/':p==='festival'?$('festivalLink').href:$('source').href;
+ return {special,key,steps,label:label.join(' · '),title:a.titles[key],url,link:special?a.open:p==='festival'?a.festivalLink:a.source};
+}
+const text=(id,value)=>{$(id).textContent=value};
+function hideCard(){$('card').hidden=true;text('cardStatus','');}
+function invalidate(){
+ hideCard();
+ for(const id of ['done','choice','comment'])$(id).value='';
+}
+function buttons(id,keys,chosen){
+ const box=$(id);
+ if(box.dataset.keys!==keys.join()){
+  box.dataset.keys=keys.join();
+  box.replaceChildren(...keys.map(key=>{
+   const b=document.createElement('button');
+   b.dataset.key=key;b.innerHTML=symbol(key)+'<span></span>';
+   b.onclick=()=>pick(id,key);
+   return b;
+  }));
+ }
+ for(const b of box.children){
+  b.lastElementChild.textContent=t()[b.dataset.key];
+  b.setAttribute('aria-pressed',String(b.dataset.key===chosen));
+ }
+}
+function pick(id,key){
+ if(tour>=0)leaveTour(false);
+ const before=[place,material,state].join();
+ if(id==='places'&&place!==key){place=key;state='unknown';if(!options(place).includes(material))material='bottles'}
+ if(id==='materials'&&material!==key){material=key;state='unknown'}
+ if(id==='states')state=key;
+ if(before!==[place,material,state].join())invalidate();
+ render();
+}
+function render(){
+ const a=t(),r=route(place,material,state,locale);
+ buttons('places',places,place);buttons('materials',options(place),material);buttons('states',states,state);
+ $('bin').hidden=r.special;
+ text('tag',r.label);text('action',r.title);
+ $('steps').replaceChildren(...r.steps.map(v=>{const li=document.createElement('li');li.textContent=v;return li}));
+ $('term').hidden=!r.special;
+ text('term',a.search+' · '+term);
+ $('service').href=r.url;text('service',r.link+' ↗');
+ text('message','');$('fallback').hidden=true;
+ $('grid').hidden=mode==='trip';$('trip').hidden=mode!=='trip';
+ $('advice').setAttribute('aria-pressed',String(mode==='guide'));$('count').setAttribute('aria-pressed',String(mode==='trip'));
+ $('tour').hidden=tour<0;$('testing').hidden=tour>=0;
+ if(tour>=0){text('caption',(tour+1)+' / 6  ·  '+(tour===5?a.sampleNote:a.tour[tour]));text('next',tour===5?a.end:a.next)}
+ text('counterLabel',tour===5?a.sample:a.counterLabel);
+ text('intro',mode==='guide'?a.intro:a.tripTest);
+ refreshTrip();
+}
+function translate(){
+ const a=t();document.documentElement.lang=locale;document.documentElement.dir=locale==='ar'?'rtl':'ltr';document.title=a.name;
+ text('lang',locale==='ar'?'English':'العربية');
+ for(const id of 'name region headline note where what status copy source guide festivalLink testTitle roleLabel doneLabel choiceLabel commentLabel build copyCard privacy demo exit advice count counterTitle counterNote saveImage sendTrip clear offline tourNav'.split(' '))text(id,a[id]);
+ const value=$('done').value;
+ $('done').replaceChildren(...a.outcomes.map((v,i)=>new Option(v,i?String(i):'')));$('done').value=value;
+ a.nums.forEach((v,i)=>{text('n'+i,v);for(let j of ['plus','minus'])$(j+i).setAttribute('aria-label',v+(j==='plus'?' +':' −'))});
+ a.checks.forEach((v,i)=>text('c'+i,v));
+ hideCard();render();
+}
+async function copy(value,id='message',area='fallback'){
+ $(area).hidden=false;$(area).value=value;
+ try{await navigator.clipboard.writeText(value);text(id,t().copied);if(area!=='record')$(area).hidden=true}
+ catch{$(area).focus();$(area).select();text(id,t().manual)}
+}
+$('copy').onclick=()=>{
+ const r=route(place,material,state,locale);
+ const url=page+'?lang='+locale+'&case='+[place,material,r.special?'unknown':state].join('.');
+ copy([t().name,r.label,t().note,r.title,...r.steps,...(r.special?[term]:[]),r.url,url].join('\n'));
+};
+$('term').onclick=()=>copy(term);
+$('lang').onclick=()=>{locale=locale==='ar'?'en':'ar';translate()};
+function switchTo(next){
+ if(tour>=0)leaveTour(true);
+ if(next!==mode){mode=next;invalidate()}
+ render();
+}
+$('advice').onclick=()=>switchTo('guide');$('count').onclick=()=>switchTo('trip');
+const empty=()=>({nums:[0,0,0],checks:[false,false,false]});
+let current=empty(),canStore=true;
+const storageKey='liwa-trip-v1';
+try{
+ const d=JSON.parse(localStorage.getItem(storageKey));
+ if(d&&Array.isArray(d.nums)&&d.nums.length===3&&d.nums.every(n=>Number.isInteger(n)&&n>=0&&n<=999)&&Array.isArray(d.checks)&&d.checks.length===3&&d.checks.every(v=>typeof v==='boolean'))current=d;
+}catch{canStore=false}
+let sample=empty();
+const active=()=>tour===5?sample:current;
+function totals(d){
+ const [start,back,bin]=d.nums,found=back+bin,left=start-found,checked=d.checks.filter(Boolean).length;
+ const key=left<0?'excess':!start?'start':left?'missing':checked===3?'finish':'sweep';
+ return {start,found,left,checked,key,pct:start?Math.min(100,100*found/start):0};
+}
+function updateTrip(){
+ if(tour!==5){try{localStorage.setItem(storageKey,JSON.stringify(current));canStore=true}catch{canStore=false}}
+ invalidate();refreshTrip();
+}
+function refreshTrip(){
+ const d=active(),v=totals(d),a=t();
+ for(let i=0;i<3;i++){
+  const n=$('num'+i);
+  if(document.activeElement!==n||String(d.nums[i])!==n.value&&n.value!=='')n.value=d.nums[i];
+  $('check'+i).checked=d.checks[i];$('minus'+i).disabled=d.nums[i]===0;$('plus'+i).disabled=d.nums[i]===999;
+ }
+ $('ring').style.setProperty('--portion',v.pct+'%');
+ text('ratio',v.found+' / '+v.start);
+ const title=a[v.key]+(v.left>0?' · '+v.left:'');
+ text('verdict',title);text('hint',a[({start:'first',excess:'fix',missing:'look',sweep:'more',finish:'all'})[v.key]]);
+ text('local',tour===5?a.sample:canStore?a.local:a.noStore);
+ $('backup').hidden=true;text('tripStatus','');
+ $('sendTrip').disabled=$('saveImage').disabled=v.start===0||v.left<0||tour===5;
+}
+for(let i=0;i<3;i++){
+ const row=document.createElement('div');row.className='numberRow';
+ row.innerHTML='<label id="n'+i+'" for="num'+i+'"></label><div class="step" dir="ltr"><button id="minus'+i+'">−</button><input type="number" inputmode="numeric" min="0" max="999" id="num'+i+'"><button id="plus'+i+'">+</button></div>';
+ $('rows').append(row);
+ const label=document.createElement('label');label.innerHTML='<input id="check'+i+'" type="checkbox"><span id="c'+i+'"></span>';$('checks').append(label);
+ const change=n=>{active().nums[i]=Math.max(0,Math.min(999,Math.trunc(Number(n)||0)));updateTrip()};
+ $('num'+i).oninput=e=>change(e.target.value);
+ $('num'+i).onblur=e=>e.target.value=active().nums[i];
+ $('plus'+i).onclick=()=>change(active().nums[i]+1);$('minus'+i).onclick=()=>change(active().nums[i]-1);
+ $('check'+i).onchange=e=>{active().checks[i]=e.target.checked;updateTrip()};
+}
+$('clear').onclick=()=>{if(tour===5)sample=empty();else if(confirm(t().confirm))current=empty();else return;updateTrip()};
+function tripLines(){
+ const a=t(),v=totals(current);
+ return [a.name,a.tripName,...a.nums.map((s,i)=>s+' · '+current.nums[i]),$('verdict').textContent,a.progress+' · '+v.checked+' / 3',a.userdata];
+}
+$('sendTrip').onclick=async()=>{
+ const value=tripLines().join('\n')+'\n'+page+'?lang='+locale+'#trip';
+ if(navigator.share){try{await navigator.share({text:value});return}catch(e){if(e.name==='AbortError')return}}
+ await copy(value,'tripStatus','backup');
+};
+function download(blob,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+$('saveImage').onclick=()=>{
+ const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1150;
+ const g=canvas.getContext('2d');g.fillStyle='#103f39';g.fillRect(0,0,1080,1150);
+ g.fillStyle='#f9c579';g.beginPath();g.arc(900,152,62,0,Math.PI*2);g.fill();
+ g.fillStyle='#e39a5d';g.beginPath();g.moveTo(0,265);g.quadraticCurveTo(200,120,480,234);g.quadraticCurveTo(830,342,1080,170);g.lineTo(1080,330);g.lineTo(0,330);g.fill();
+ g.fillStyle='#fbf5e9';g.fillRect(0,321,1080,829);
+ g.direction=locale==='ar'?'rtl':'ltr';g.textAlign='center';
+ tripLines().forEach((s,i)=>{
+  g.fillStyle=i<2?'#fff':i===5?'#126b54':'#103f39';g.font='bold '+[68,40,44,44,44,55,42,32][i]+'px Arial';
+  g.fillText(s,540,[100,170,436,536,636,780,875,989][i],920);
+ });
+ g.font='30px Arial';g.fillText('LIWA    /    AL DHAFRA     •     '+new Date().toLocaleDateString('en-GB'),540,1080);
+ canvas.toBlob(blob=>{if(blob){download(blob,'Liwa-trip.png');text('tripStatus',t().saved)}else copy(tripLines().join('\n'),'tripStatus','backup')});
+};
+let prior;
+const frames=[
+ ['festival','bottles','unknown'],['festival','bottles','full'],['camp','bottles','available'],
+ ['home','bulky','unknown'],['home','garden','unknown'],['camp','bottles','full']
+];
+function showTour(index){
+ if(index===frames.length){leaveTour(true);return}
+ if(tour===-1)prior={place,material,state,mode};
+ tour=index;[place,material,state]=frames[index];mode=index===5?'trip':'guide';
+ if(index===5)sample={nums:[12,8,2],checks:[true,false,false]};
+ render();$('tour').scrollIntoView({block:'start'});
+}
+function leaveTour(restore){
+ tour=-1;
+ if(restore&&prior)({place,material,state,mode}=prior);
+ else invalidate();
+ render();
+}
+$('demo').onclick=$('tourNav').onclick=()=>showTour(0);
+$('next').onclick=()=>showTour(tour+1);$('exit').onclick=()=>leaveTour(true);
+$('feedback').oninput=e=>{hideCard();e.target.setCustomValidity('')};
+$('feedback').onsubmit=e=>{
+ e.preventDefault();
+ const a=t(),r=route(place,material,state,locale);
+ for(const id of ['role','choice','comment']){
+  if(!$(id).value.trim()){$(id).setCustomValidity(a[id+'Label']);$(id).reportValidity();return}
+ }
+ const result=mode==='trip'?[a.tripCase,...tripLines().slice(2)]:[r.label,a.shown+' — '+r.title];
+ $('record').value=[a.name,a.roleLabel+' — '+$('role').value.trim(),...result,a.doneLabel+' — '+a.outcomes[+$('done').value],
+ a.choiceLabel+' — '+$('choice').value.trim(),a.commentLabel+' — '+$('comment').value.trim(),a.session+' — '+Math.round((Date.now()-started)/1000)].join('\n');
+ $('card').hidden=false;$('record').focus();$('record').select();
+};
+$('copyCard').onclick=()=>copy($('record').value,'cardStatus','record');
+
+$('offline').onclick=()=>{
+ download(new Blob([cleanPage],{type:'text/html;charset=utf-8'}),'Less-Trace-Liwa.html');
+ text('downloadNote',t().download);
+};
+const [p,m,s]=(fromURL.get('case')||'').split('.');
+if(places.includes(p)&&options(p).includes(m)&&states.includes(s)){place=p;material=m;state=s}
+if(location.hash==='#trip')mode='trip';
+translate();
+if(location.hash==='#demo')showTour(0);
+if(location.hash==='#test')$('testing').open=true;
 </script>
 </body>
 </html>
