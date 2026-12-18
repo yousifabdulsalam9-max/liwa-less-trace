@@ -1,46 +1,92 @@
-# Less Trace | Liwa · أثر أقل | ليوا
+# Less Trace | LIWA
 
-**Tatweer Hackathon · Edition 2 · Environment · Al Dhafra**
+**Tatweer Hackathon 2026 · Environment · Al Dhafra**
 
-[Open in English](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en) · [العربية](https://yousifabdulsalam9-max.github.io/liwa-less-trace/) · [Six-step demo](https://yousifabdulsalam9-max.github.io/liwa-less-trace/#demo) · [Watch 51 seconds](https://yousifabdulsalam9-max.github.io/liwa-less-trace/demo.html) · [Group bottle check](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en#trip)
+[Open the app in English](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&v=18) · [Watch the full film (2:19)](https://drive.google.com/file/d/1S8ZmJGdlhgzmGsepqE_-wjFeaTa3F45e/view?usp=drivesdk) · [Try the departure check](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&v=18#trip) · [Browse Liwa producers](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&v=18#market)
 
-A group leaves a campsite with twelve bottles. Eight are packed for the drive home and two went into a suitable bin. **Where are the other two?** Less Trace flags the gap while the group can still look under the seats and around the camp.
+A group arrives in Liwa with twelve bottles. They pack eight for the drive home and put two in a suitable bin. **Where are the other two?** The best time to ask is while the group can still check the mats, seats and campsite.
 
-## Try the working core
+Festival visitors and campers need a practical next step when a bin is full or unfamiliar. Residents have a different problem when a sofa will not fit in a bin. Less Trace puts local service guidance, a group count and a final sweep in one mobile guide. Visitors can also plan stops around the oasis and buy directly from local sellers.
 
-| Try this | What to look for |
+## Try it in two minutes
+
+No login or location permission is required for this walkthrough. Use a fresh browser session for a clean local record.
+
+| Task | What to check |
 | --- | --- |
-| [A full bin at Liwa Festival](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&case=festival.bottles.full) | Keep the area clear. Copy a plan with a link that restores the same choices. |
-| [A campsite with mixed waste](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&case=camp.mixed.unknown) | Check what the bin accepts. Carry waste out if unsure. |
-| [A sofa at home](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&case=home.bulky.unknown) | Prepare a photo and open the TAMM service directly in the selected language. Keep furniture inside the property until collection has been coordinated. No real request is needed to test. |
-| [Before you leave](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en#trip) | Enter 12 brought, 8 packed and 2 binned. Find the gap of 2. Change packed to 10 and tick all three checks. Save a PNG or share the summary. |
+| [Full bin](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&case=festival.bottles.full) | Check the carry-out advice. Copy the plan and open its link to restore the same choices. |
+| [Departure](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&v=18#trip) | Enter 12 brought, 8 packed and 2 binned. The gap is 2. After finding both, change packed to 10. Check each area separately. A balanced count alone does not prove a clean site. |
+| [A sofa at home](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&case=home.bulky.unknown) | Review photo guidance and the TAMM handoff. Stop before requesting a service. |
+| [Map](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&v=18#map) | Select a spot manually. Prepare a report and review it before sharing. The app never files it for you. |
+| [Market](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&v=18#market) | Open a seller’s own site. Separately, in the demo basket add dates and tomatoes for AED 46. No money changes hands in the guide. |
+| [Pick your own](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&v=18#harvest) | Choose three visitors, review the estimate and add the activity to the [trip plan](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&v=18#plan). It creates a plan, not a reservation. |
 
-## What changed since Check-in 2
+## Changes since Milestone 3
 
-The first prototype returned a disposal instruction. The new release also checks whether a group can account for its bottles before departure. A group uses one device and counts each bottle once. Counting more than the starting total blocks the card. Matching the total still leaves a site sweep to do. Demo counts are isolated from a real trip.
+- Expanded the waste guide into a trip planner with an interactive 3D landscape, daylight controls and stop ordering. Distances are straight lines. Use a navigation service for driving directions.
+- Added grower and craft links, harvest activities and a [private nature journal](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&v=18#nature). Example sightings are separate from personal entries.
+- Added Hindi and Russian alongside Arabic and English, night mode, [six challenges and three digital badges](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&v=18#challenges).
+- Added a narrated film, direct links to individual activities and Liwa Dates retail and grower resources. The earlier [51-second walkthrough](https://yousifabdulsalam9-max.github.io/liwa-less-trace/demo.html) covers the original guide only.
 
-The guide now has visible choices, a copyable service name, Arabic and English layouts, scenario links and a downloadable offline copy. Open the saved HTML in a browser. Public services still require a connection. The feedback card separates the guide's recommendation from the participant's own action and records whether they needed help.
+## What two users taught us
 
-## Residential service update
+These are anonymised summaries of the original guide tests submitted at Milestone 3. The expanded market and harvest journeys still need independent user testing.
 
-The guide now identifies households alongside visitors, embeds Noto Sans Arabic for offline reading and opens the [Tadweer Group service on TAMM](https://www.tamm.abudhabi/en/life-events/individual/HousingProperties/units/RequestforCollectionandTransferofLargeScaleWastesfromResidentialAreas) directly. The result lists photos, the published two-working-day duration and no additional fees. The service name can still be copied as a fallback. 
+| Participant and task | Observed or reported result | Design response |
+| --- | --- | --- |
+| Desktop tester acting as a visitor and resident | Would ask staff or carry bottles out, and photograph a sofa for TAMM. Accounted for 10 of 12 and identified where to look. Did not finish the checklist. | Keep the unresolved number visible and show physical checks separately. Compare saved counts before and after the sweep. |
+| Festival visitor with mixed waste and an available bin | Selected the designated bin without help. Requested a map or location-based signs. | Added optional location, manual map selection, shareable bin pins and a camp marker. |
 
-## How to check the evidence
+Both reported finding the next step unaided. This is evidence of comprehension in two scenarios. It cannot establish reduced litter or commercial demand.
 
-Use [the feedback panel](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en#test) after trying a task without hints. A tester copies their own response and returns it privately. No name or sign-in is needed. A session time includes writing the response. A software check or guided demo is never counted as a person.
+### Repeat the test with adults
 
-Run **node checks.cjs** from this folder. The script checks 20 valid guidance routes in each language and 17,576 counter and checklist combinations. It exercises the functions in index.html with no package installation. These checks cover decision logic. They cannot verify real-world disposal or prove a reduction in litter.
+Invite a volunteer aged 18+ to help improve the guide. Explain that participation is optional. Ask them to find a seller, distinguish a plan from a booking and resolve a two-bottle gap without hints. Ask “What would happen next?” Record task, unaided outcome, confusion and one proposed change. Use the [feedback card](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&v=18#test) without names, contacts, IDs, photos or location. Ask for permission before publishing an anonymised summary.
 
-## Scope and sources
+## What distinguishes this guide
+
+| Existing service | Its role | What the LIWA workflow adds |
+| --- | --- | --- |
+| [TrashOut](https://www.trashout.ngo/) | Maps and reports illegal dumps | A group checks its own items before leaving and can prepare a local report if needed. |
+| [iNaturalist](https://www.inaturalist.org/pages/community) | Community identification of observations | Visitors keep a private journal alongside a trip plan without submitting sightings to a public network. |
+| [Experience Abu Dhabi](https://visitabudhabi.ae/en/things-to-do/itineraries/desert-traditions) | Desert itinerary inspiration | Visitors combine stops, grower links and a departure check on the same device. |
+
+[Compare journeys](https://yousifabdulsalam9-max.github.io/liwa-less-trace/?lang=en&v=18#compare). The contribution is the sequence of decisions around a Liwa outing. Each specialist service remains useful in its own right.
+
+## A four-week pilot in Al Dhafra
+
+**Proposed operator** — the project maintainer checks links and service instructions weekly, removes obsolete listings and reviews anonymous feedback. Producers control availability and sales. An independent observer would count residual litter at a permitted site. No retailer, authority or venue is committed.
+
+| Planning assumption | AED |
+| --- | ---: |
+| Link checks and updates, 2 hours per week × 4 weeks × AED 75 | 600 |
+| Observation and feedback, 4 hours × AED 75 | 300 |
+| 20 reusable QR cards × AED 5, with venue permission | 100 |
+| Existing static hosting, no additional server assumed | 0 |
+| **Estimated pilot including staff time** | **1,000** |
+
+These estimates are illustrative, not supplier quotes or funding commitments. Cash outlay could fall to AED 100 with volunteer time and existing devices. Travel, paid promotion and transaction processing are excluded. Continued maintenance at the assumed rate would cost AED 600 per four weeks. A venue could fund maintenance after a pilot if the observed results justify it.
+
+**Measurement plan.** With permission, compare 10 usual departures with 10 guided departures at similar times and sites. Record group size, independently count bottles remaining per group after departure and report both groups' results. Separately count guided groups completing all checks and record gaps before and after the sweep. Ask adults whether they found the right seller without help. Do not infer sales from clicks. If fewer than 8 of 10 guided groups finish unaided, simplify the checklist and retest. This pilot is proposed. No reduction in litter or uplift in income has been measured.
+
+## Local links and independence
+
+[Ghanayem Farm](https://ghanayem.ae/collections/all) · [Kharayf](https://kharayf.com/collections/dates-all) · [Liwa Dates outlets](https://liwadates.com/our-shops/) · [Services for growers](https://liwadates.com/farmer-services/)
+
+These are public references. No endorsement, commercial relationship or partnership points are claimed. UAE-wide nursery and craft listings are labelled separately.
+
+## Run and verify
+
+Open `index.html` or run `python3 -m http.server 8000` from the project folder and visit `http://localhost:8000/`. The main guide is self-contained. Live map tiles, searches, the film and external services need internet access. The 3D scene is illustrative. Map coverage may be incomplete and shared pins are unverified.
+
+Run `node checks.cjs` with Node.js. On 18 December, the published route and count logic passed 40 Arabic/English guidance cases and 17,576 counter/checklist combinations. Browser spot checks covered English market and comparison, Arabic planning, Russian harvest and Hindi journal screens. These checks do not certify translations or replace field testing.
+
+Location is optional. A map or search provider may receive coordinates when used. Review photos and location before sharing. Keep private records off shared devices. The app does not monitor bins, take payments or submit municipal requests.
+
+## Local service references
 
 - [Tadweer Group on Al Dhafra collection](https://www.tadweer.ae/media/al-dhafra-mobilisation-awareness-campaign-tajmeee-waste-collection) describes the Liwa rollout and the residential furniture and garden waste channel.
 - [Tadweer Group Services Guide, p. 20](https://www.tadweer.ae/wp-content/uploads/2025/08/Tadweer-Group-Services-Guide.pdf#page=20) covers the TAMM service, UAE PASS and collection coordination.
 - [Liwa International Festival visitor guide](https://liwainternationalfestival.ae/en/plan-your-visit) supplies the local event context.
 
-The guide is independent. Bin conditions are user-selected simulations. It does not read sensors, locate bins or submit requests. Trip counts are self-reported, saved locally where available and can be reset. Feedback stays in the page until the tester shares it. No analytics, location permission or third-party scripts are used.
-
-## Field validation
-
-For a future pilot, first ask groups to count their bottles, then record gaps before and after the sweep. Independently count bottles left at comparable sites after departure. Report unresolved counts and observed litter separately. A matching count alone cannot establish recycling or environmental impact.
-
-Built during the hackathon with AI assistance for implementation, testing and documentation.
+Built during Tatweer with AI assistance for implementation, testing, narration and documentation.
