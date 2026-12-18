@@ -1027,7 +1027,7 @@ function render(now){
  if(!W||!Ht)return
  let res=min(1.6,devicePixelRatio||1,Math.sqrt(1570000/(W*Ht)))
  if(cv.width!==Math.round(W*res)||cv.height!==Math.round(Ht*res)){cv.width=Math.round(W*res);cv.height=Math.round(Ht*res)}
- let [yaw,pitch,rad,x,y,z]=cam,aspect=W/Ht,focal=1.84*min(1,aspect/1.22),c=cos(yaw),s=sin(yaw),u=cos(pitch),v=sin(pitch)
+ let [yaw,pitch,rad,x,y,z]=cam,aspect=W/Ht,focal=1.84*min(1,aspect/(aspect<.75?1.1:1.22)),c=cos(yaw),s=sin(yaw),u=cos(pitch),v=sin(pitch)
  let R=[c,-s,0],F=[-s*u,-c*u,-v],U=[-s*v,-c*v,u],eye=[x,y,z].map((k,i)=>k-F[i]*rad)
  const hour=+time.value,sun=solar(date.value||'2026-12-18',hour),lit=sm((sun.up+.14)*4),day=clip(sun.up*1.64)
  let S=unit([sun.east,sun.south,max(.16,sun.up)]),A=unit(cross(S,[0,0,1])),B=cross(S,A)
@@ -1048,7 +1048,10 @@ function render(now){
  let used=[]
  for(let [pos,b] of pins){
  let d=sub(pos,eye),dep=dot(d,F),px=W*.5+Ht*.5*dot(d,R)*focal/dep,py=Ht*.5*(1-dot(d,U)*focal/dep)
- b.hidden=playing||dep<.2||px<51||px>W-51||py<98||py>Ht-65||used.some(([a,h])=>abs(px-a)<96&&abs(py-h)<43)
+ const narrow=W<540,gap=narrow?71:96,dh=narrow?35:43
+ const collides=()=>used.some(([a,h])=>abs(px-a)<gap&&abs(py-h)<dh)
+ if(narrow&&collides()&&py+dh<Ht-65)py+=dh
+ b.hidden=playing||dep<.2||px<(narrow?41:51)||px>W-(narrow?41:51)||py<(narrow?83:98)||py>Ht-65||collides()
  if(!b.hidden){b.style.left=px+'px';b.style.top=py+'px';used.push([px,py])}
  }
  one('headingN').style.transform='rotate('+yaw+'rad)'
